@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview inside a CMS-style page</title>
+<style>
+/* Stand-in for a Django CMS theme, with deliberately conflicting global styles */
+body{margin:0;font:16px/1.5 Georgia,serif;color:#222;background:#fff}
+a{color:#0a7d3e}
+h1,h2,h3{font-family:Georgia,serif;color:#1a3d8f}
+header.cms{background:#57068c;color:#fff;padding:18px 24px;font:700 20px Arial,sans-serif}
+nav.cms{background:#f0f0f0;padding:10px 24px;font:14px Arial,sans-serif}
+nav.cms a{margin-right:18px}
+.cms-body{display:grid;grid-template-columns:220px minmax(0,1fr)}
+.cms-side{padding:24px;border-right:1px solid #ddd;font:14px Arial,sans-serif}
+.cms-side li{margin:8px 0}
+footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
+@media (max-width:800px){.cms-body{grid-template-columns:1fr}.cms-side{display:none}}
+</style>
+</head>
+<body>
+<header class="cms">CMS site header (stand-in)</header>
+<nav class="cms"><a href="#">About</a><a href="#">Research</a><a href="#">Masters</a></nav>
+<div class="cms-body">
+<aside class="cms-side"><strong>MSIS (soft root menu)</strong><ul><li><a href="msis.html">MSIS</a></li><li><a href="itp.html">ITP Capstone</a></li></ul></aside>
+<div>
+<!-- ITP course page: paste into a Django CMS Snippet plugin.
+     Replace ../assets, msis.html, itp.html and # first (see README.md). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap">
+<link rel="stylesheet" href="../assets/msis-cms.css">
+<link rel="stylesheet" href="../assets/itp-cms.css">
+<div class="msis-page" data-asset-base="../assets" data-itp-url="itp.html">
+<div class="banner" role="note">
+  <div class="wrap">Required capstone of the MSIS program. <a class="back" href="msis.html">&larr; Back to MSIS</a></div>
+</div>
+
+<nav class="ptabs" aria-label="ITP sections">
+  <div class="wrap">
+    <ul id="subnav">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#career">Career Pathway</a></li>
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#practice">What You Practice</a></li>
+      <li><a href="#details">Details</a></li>
+      <li><a href="#requirements">Requirements</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section data-hero="" class="phero itp-hero" aria-label="Course introduction">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <span class="photo-note">Placeholder art: replace with an ITP team photo</span>
+  <div class="wrap">
+    <div class="pbox">
+      <div class="crumbs"><a href="msis.html">MSIS</a> / ITP Capstone</div>
+      <p class="code-eyebrow">CSCI-GA.3812 &middot; Graduate capstone course</p>
+      <h1 class="itp-title">Innovative Technology Projects</h1>
+      <ul class="reals play" id="reals">
+        <li>Real <b>customers.</b></li>
+        <li>Real <b>projects.</b></li>
+        <li>Real <b>delivery.</b></li>
+      </ul>
+      <p>Students in the Innovative Technology Projects course work in small teams through an entire semester to solve practical business problems for companies, public-sector organizations and nonprofits.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#experience">Explore the experience</a>
+        <a class="btn btn-outline" href="#requirements">Check prerequisites</a>
+      </div>
+      <div class="dots"><span>Client-defined problems</span><span>Full project lifecycle</span><span>Faculty + project sponsor guidance</span></div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<section class="section" id="overview">
+  <div class="wrap ov">
+    <div class="body">
+      <p class="eyebrow">More than an academic exercise</p>
+      <h2>Apply your knowledge and develop the skills you need to operate in the real world.</h2>
+      <p class="lede">Translate business needs into technical decisions, work with stakeholders, explore tradeoffs, and deliver solutions that a real organization can evaluate and use.</p>
+    </div>
+    <div class="tiles">
+      <div class="tile"><b>3&ndash;4</b><span>students per team</span></div>
+      <div class="tile"><b>12&ndash;14</b><span>week projects</span></div>
+      <div class="tile"><b>8&ndash;10</b><span>projects every semester</span></div>
+      <div class="tile"><b>25&ndash;30</b><span>organizations involved every year</span></div>
+      <p class="since">The course was created in <b>1995</b> and is offered every <b>Fall, Spring and Summer</b> semester.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="experience">
+  <div class="wrap">
+    <div class="split-head">
+      <div><p class="eyebrow">Experience</p><h2 style="margin-top:12px">A semester-long deep dive into a real-world problem</h2></div>
+      <p class="lede">The ITP course lets students apply the Computer Science and Information Systems knowledge they acquired at NYU and develop the ability to deliver practical solutions for customers. Students learn how to operate within organizations to create solutions that address business needs, and how to communicate and collaborate effectively with their team members and project stakeholders to get things done.</p>
+    </div>
+    <div class="cards3">
+      <div class="c3"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4l5 0M18.5 1.5v5"/></svg></div><h3>Work with a real project sponsor</h3><p>You work as part of a team on a real-world client problem instead of a canned course assignment, with regular access to stakeholders who understand the business context and project requirements.</p></div>
+      <div class="c3"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 4v5h-5"/></svg></div><h3>Practice the whole project lifecycle</h3><p>You take part in the end-to-end execution of a practical project using mainstream solution development methodologies and tools.</p></div>
+      <div class="c3"><div class="ico" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><h3>Gain visibility</h3><p>A semester of work on a real project lets sponsors judge your abilities in practice, not just on paper, which can lead to valuable references for later job searches.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section dark" id="career">
+  <div class="wrap path">
+    <div class="txt">
+      <p class="eyebrow">Career pathway</p>
+      <h2>Industry exposure with room to compound</h2>
+      <p>Client projects help organizations closely evaluate potential future employees. Students who participate in ITP may be hired by client organizations based on their strong project contributions.</p>
+      <p>While participation in ITP does not guarantee placement, it helps students develop worthwhile contacts with potential employers.</p>
+    </div>
+    <div class="pitems">
+      <div class="pitem"><h3>Get evaluated on execution, not just interviews</h3><p>Sponsors can judge how you handle ambiguity, feedback, tradeoffs, deadlines and team dynamics over time.</p></div>
+      <div class="pitem"><h3>Broaden your practical project experience</h3><p>Projects expose you to concrete examples of requirements discovery, stakeholder management, architecture choices and delivery decisions.</p></div>
+      <div class="pitem"><h3>Develop connections</h3><p>Relationships built during ITP projects can lead to references and continued collaboration with sponsors.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="approach">
+  <div class="wrap">
+    <div class="split-head">
+      <div><p class="eyebrow">Approach</p><h2 style="margin-top:12px">Typical project steps</h2></div>
+      <p class="lede">The exact approach depends on each project. Typical incremental and iterative steps are understanding the business requirements, designing a solution, building a minimum viable prototype and deploying a technically viable solution.</p>
+    </div>
+    <div class="stepper">
+      <div class="steps" role="tablist" aria-label="Project phases" id="steps"></div>
+      <div class="spanel" role="tabpanel" id="spanel" aria-live="polite">
+        <p id="stext"></p>
+        <div class="snav"><button type="button" id="sprev" aria-label="Previous phase">&larr;</button><button type="button" id="snext" aria-label="Next phase">&rarr;</button></div>
+      </div>
+    </div>
+    <div class="cross"><span>Throughout the project</span><span class="chip">Refine the project plan</span><span class="chip">Keep the team and sponsor aligned</span><span class="chip">Analyze alternatives</span><span class="chip">Test assumptions</span><span class="chip">Incorporate stakeholder feedback</span></div>
+  </div>
+</section>
+
+<section class="section" id="practice">
+  <div class="wrap">
+    <div class="split-head">
+      <div><p class="eyebrow">What you practice</p><h2 style="margin-top:12px">Compromise to meet delivery expectations</h2></div>
+      <p class="lede">You learn to make sound technical decisions that lead to delivering your project solution on time, while collaborating closely with your team and sponsor.</p>
+    </div>
+    <div class="aspects">
+      <div class="aspect"><h3>Technical aspects</h3><p>Typical project work includes:</p><ul><li>Requirements gathering and related documentation</li><li>Enterprise and solution architecture design</li><li>Prototype construction and validation</li><li>Product deployment</li></ul></div>
+      <div class="aspect biz"><h3>Business aspects</h3><p>Just as important:</p><ul><li>Meaningful but achievable semester-long project scoping with the course instructor and sponsor</li><li>Weekly sponsor communication and iterative project tracking</li><li>Team coordination, tradeoffs, estimation and schedule management</li><li>Regular sharing of decisions and project outcomes with both technical and business audiences</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="section tint" id="details">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Course details</p><h2>Course details</h2></div>
+    <div class="ph-block"><span class="todo" style="justify-self:start">Content needed</span><p>Send a screenshot or the text of the Course Details section of the current ITP page and it will go here.</p></div>
+  </div>
+</section>
+
+<section class="section" id="requirements">
+  <div class="wrap">
+    <div class="section-head"><p class="eyebrow">Requirements</p><h2>Prerequisites and requirements</h2></div>
+    <div class="ph-block"><span class="todo" style="justify-self:start">Content needed</span><p>Send a screenshot or the text of the Requirements section of the current ITP page and it will go here.</p></div>
+  </div>
+</section>
+
+<section class="apply" id="msis">
+  <div class="wrap">
+    <div>
+      <h2>The capstone of the MSIS program</h2>
+      <p>ITP is required for the Master of Science in Information Systems.</p>
+    </div>
+    <div class="cta-row" style="margin-top:0"><a class="btn btn-light" href="msis.html">Explore the MSIS program</a></div>
+  </div>
+</section>
+
+</main>
+</div>
+<script src="../assets/itp-cms.js"></script>
+
+</div>
+</div>
+<footer class="cms">CMS site footer (stand-in)</footer>
+</body>
+</html>

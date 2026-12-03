@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Build Django CMS-ready snippets of the MSIS and ITP pages.
+
+Run from the MSIS_Redesign repo, with this folder placed at cms-ready/:  python3 cms-ready/build.py
+
+Reads the main pages (../index.html, ../itp.html) and assets, and writes:
+  msis-snippet.html, itp-snippet.html   paste into a Django CMS Snippet plugin
+  assets/msis-cms.css, assets/itp-cms.css   all rules scoped under .msis-page
+  assets/msis-cms.js, assets/itp-cms.js     page scripts, safe without our header/menu
+  assets/images/...                         copied images
+  preview/*.html                            local test pages inside a fake CMS layout
+
+The snippets keep only page content (no Courant header, side menu or footer, which
+the CMS site provides) and use placeholder tokens for URLs:
+  __ASSET_BASE__   where you upload the assets folder, e.g. /static/msis
+  __MSIS_URL__     the CMS page URL of the MSIS page, e.g. /msis/
+  __ITP_URL__      the CMS page URL of the ITP page, e.g. /msis/itp/
+  __STUDENTS_URL__ the CMS page URL of the student profiles page
+"""
+import os
+import re
+import shutil
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.dirname(HERE)
+OUT_ASSETS = os.path.join(HERE, "assets")
+SCOPE = ".msis-page"
+
+
+def read(path):
+    with open(os.path.join(SRC, path), encoding="utf-8") as f:
+        return f.read()
+
+
+def write(path, text):
+    full = os.path.join(HERE, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(text)
+
+
+# ---------------------------------------------------------------- CSS scoping
+def split_top(s, sep=","):
+    """Split on sep, ignoring separators inside parentheses or brackets."""
+    out, depth, cur = [], 0, ""
+    for ch in s:
+        if ch in "([":
+            depth += 1
+        elif ch in ")]":
+            depth -= 1
+        if ch == sep and depth == 0:
+            out.append(cur)
+            cur = ""
+        else:
+            cur += ch
+    out.append(cur)
+    return out
+
+
+def scope_selector(sel):
+    sel = sel.strip()
+    if not sel:
+        return []
+    if sel.startswith(":root"):
+        if "data-theme" in sel:
+            return []                      # dark-theme toggles: CMS pages stay light
+        return [SCOPE + sel[len(":root"):]]
+    for root in ("html", "body"):
+        if sel == root or sel.startswith(root + " ") or sel.startswith(root + ":") or sel.startswith(root + "::"):
+            rest = sel[len(root):]
+            return [SCOPE + rest]
+    if sel == "*":
+        return [SCOPE, SCOPE + " *"]
+    return [SCOPE + " " + sel]
+
+
+def parse_blocks(css):
+    """Yield (prelude, body) for each top-level block."""
+    i, n = 0, len(css)
+    while i < n:
+        j = css.find("{", i)
+        if j == -1:
+            break
+        prelude = css[i:j].strip()
+        depth, k = 1, j + 1
+        while k < n and depth:
+            if css[k] == "{":
+                depth += 1
+            elif css[k] == "}":
+                depth -= 1
+            k += 1
+        yield prelude, css[j + 1:k - 1]
+        i = k
+
+
+def scope_css(css):
+    css = re.sub(r"/\*.*?\*/", "", css, flags=re.S)
+    out = []
+    for prelude, body in parse_blocks(css):
+        low = prelude.lower()
+        if low.startswith("@media"):
+            if "prefers-color-scheme" in low:
+                continue                   # drop dark-mode overrides
+            inner = scope_css(body)
+            if inner.strip():
+                out.append(prelude + "{" + inner + "}")
+        elif low.startswith("@supports"):
+            out.append(prelude + "{" + scope_css(body) + "}")
+        elif low.startswith("@"):
+            out.append(prelude + "{" + body + "}")   # @keyframes, @font-face: unchanged
+        else:
+            if prelude.strip() == "html" and "scroll" in body:
+                continue
+            sels = []
+            for s in split_top(prelude):
+                sels += scope_selector(s)
+            if sels:
+                out.append(",".join(sels) + "{" + body.strip() + "}")
+    return "\n".join(out)
+
+
+# ---------------------------------------------------------------- HTML
+def content_of(page):
+    """Banner + in-page tabs + hero + main, without header, side menu or footer."""
+    banner = re.search(r'<div class="banner".*?\n</div>\n', page, re.S).group(0)
+    body = re.search(r'(<nav class="ptabs".*?</main>)', page, re.S).group(1)
+    body = re.sub(r"<!-- Hero photo:.*?-->\n", "", body)
+    return banner + "\n" + body
+
+
+def tokenize_links(html):
+    html = html.replace('src="assets/', 'src="__ASSET_BASE__/')
+    html = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: 'href="__MSIS_URL__' + (m.group(1) or "") + '"', html)
+    html = re.sub(r'href="itp\.html(#[^"]*)?"', lambda m: 'href="__ITP_URL__' + (m.group(1) or "") + '"', html)
+    html = re.sub(r'href="students\.html(#[^"]*)?"', lambda m: 'href="__STUDENTS_URL__' + (m.group(1) or "") + '"', html)
+    return html
+
+
+FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap">'
+
+
+def snippet(page, css_files, js_files, label):
+    links = "\n".join('<link rel="stylesheet" href="__ASSET_BASE__/%s">' % c for c in css_files)
+    scripts = "\n".join('<script src="__ASSET_BASE__/%s"></script>' % j for j in js_files)
+    return (
+        "<!-- %s: paste into a Django CMS Snippet plugin.\n"
+        "     Replace __ASSET_BASE__, __MSIS_URL__, __ITP_URL__ and __STUDENTS_URL__ first (see README.md). -->\n"
+        "%s\n%s\n<div class=\"msis-page\" data-asset-base=\"__ASSET_BASE__\" data-itp-url=\"__ITP_URL__\">\n%s\n</div>\n%s\n" % (label, FONT, links, tokenize_links(content_of(page)), scripts)
+    )
+
+
+# ---------------------------------------------------------------- JS
+def site_js_for_cms():
+    js = read("assets/site.js")
+    js = js.replace(
+        'menuBtn.addEventListener("click"',
+        'if(menuBtn&&siteNav)menuBtn.addEventListener("click"',
+    )
+    return js
+
+
+JS_SETTINGS = (
+    "// Settings come from the snippet's wrapper: <div class=\"msis-page\" data-asset-base=... data-itp-url=...>\n"
+    "var MSIS_ROOT=document.querySelector('.msis-page')||document.body;\n"
+    "var MSIS_ASSET_BASE=(MSIS_ROOT.getAttribute('data-asset-base')||'assets').replace(/\\/$/,'');\n"
+    "var MSIS_ITP_URL=MSIS_ROOT.getAttribute('data-itp-url')||'itp.html';\n"
+)
+
+
+def tokenize_js(js):
+    js = js.replace('"assets/images/', 'MSIS_ASSET_BASE+"/images/')
+    js = js.replace('var ITP_URL = "itp.html";', 'var ITP_URL = MSIS_ITP_URL;')
+    return js
+
+
+def main():
+    if os.path.isdir(OUT_ASSETS):
+        shutil.rmtree(OUT_ASSETS)
+    os.makedirs(OUT_ASSETS)
+
+    base = (
+        "\n/* CMS: keep our own heading colours and fonts even if the site theme styles h1-h4 */\n"
+        + SCOPE + " h1," + SCOPE + " h2," + SCOPE + " h3," + SCOPE + " h4{color:inherit;font-family:var(--display);margin:0}\n"
+        "/* CMS: always fit the content column, never force it wider (grid/flex layouts) */\n"
+        + SCOPE + "{contain:inline-size;width:100%;max-width:100%;overflow-x:clip}\n"
+        + SCOPE + " p," + SCOPE + " ul," + SCOPE + " ol{margin-top:0}\n"
+    )
+    extra = (
+        "\n/* CMS: no side menu here, so keep the in-page tabs visible at every width */\n"
+        "@media (min-width:1024px){" + SCOPE + " .ptabs{display:block}}\n"
+        + SCOPE + " .ptabs{top:0}\n"
+    )
+    write("assets/msis-cms.css", "/* MSIS page styles for Django CMS: every rule is scoped to .msis-page. Generated by build.py. */\n" + base + scope_css(read("assets/site.css")) + extra)
+    write("assets/itp-cms.css", "/* ITP page styles for Django CMS (load after msis-cms.css). Generated by build.py. */\n" + scope_css(read("assets/itp.css")))
+
+    site = site_js_for_cms()
+    write("assets/msis-cms.js", "/* MSIS page scripts for Django CMS. Generated by build.py. */\n"
+          + JS_SETTINGS + tokenize_js(read("assets/msis-data.js")) + "\n" + site + "\n" + read("assets/msis.js"))
+    write("assets/itp-cms.js", "/* ITP page scripts for Django CMS. Generated by build.py. */\n" + site + "\n" + read("assets/itp.js"))
+
+    shutil.copytree(os.path.join(SRC, "assets", "images"), os.path.join(OUT_ASSETS, "images"),
+                    ignore=shutil.ignore_patterns(".gitkeep", "README.md"))
+
+    msis = snippet(read("index.html"), ["msis-cms.css"], ["msis-cms.js"], "MSIS landing page")
+    itp = snippet(read("itp.html"), ["msis-cms.css", "itp-cms.css"], ["itp-cms.js"], "ITP course page")
+    write("msis-snippet.html", msis)
+    write("itp-snippet.html", itp)
+
+    # Local previews: the snippet inside a deliberately conflicting fake CMS page
+    shell = read_preview_shell()
+    for name, snip in (("msis", msis), ("itp", itp)):
+        filled = (snip.replace("__ASSET_BASE__", "../assets")
+                      .replace("__MSIS_URL__", "msis.html")
+                      .replace("__ITP_URL__", "itp.html")
+                      .replace("__STUDENTS_URL__", "#"))
+        write("preview/%s.html" % name, shell.replace("<!--SNIPPET-->", filled))
+    print("Built CMS-ready files in", HERE)
+
+
+def read_preview_shell():
+    return """<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Preview inside a CMS-style page</title>
+<style>
+/* Stand-in for a Django CMS theme, with deliberately conflicting global styles */
+body{margin:0;font:16px/1.5 Georgia,serif;color:#222;background:#fff}
+a{color:#0a7d3e}
+h1,h2,h3{font-family:Georgia,serif;color:#1a3d8f}
+header.cms{background:#57068c;color:#fff;padding:18px 24px;font:700 20px Arial,sans-serif}
+nav.cms{background:#f0f0f0;padding:10px 24px;font:14px Arial,sans-serif}
+nav.cms a{margin-right:18px}
+.cms-body{display:grid;grid-template-columns:220px minmax(0,1fr)}
+.cms-side{padding:24px;border-right:1px solid #ddd;font:14px Arial,sans-serif}
+.cms-side li{margin:8px 0}
+footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
+@media (max-width:800px){.cms-body{grid-template-columns:1fr}.cms-side{display:none}}
+</style>
+</head>
+<body>
+<header class="cms">CMS site header (stand-in)</header>
+<nav class="cms"><a href="#">About</a><a href="#">Research</a><a href="#">Masters</a></nav>
+<div class="cms-body">
+<aside class="cms-side"><strong>MSIS (soft root menu)</strong><ul><li><a href="msis.html">MSIS</a></li><li><a href="itp.html">ITP Capstone</a></li></ul></aside>
+<div>
+<!--SNIPPET-->
+</div>
+</div>
+<footer class="cms">CMS site footer (stand-in)</footer>
+</body>
+</html>
+"""
+
+
+if __name__ == "__main__":
+    main()

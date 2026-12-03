@@ -1,0 +1,448 @@
+<!-- MSIS landing page: paste into a Django CMS Snippet plugin.
+     Replace __ASSET_BASE__, __MSIS_URL__, __ITP_URL__ and __STUDENTS_URL__ first (see README.md). -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap">
+<link rel="stylesheet" href="__ASSET_BASE__/msis-cms.css">
+<div class="msis-page" data-asset-base="__ASSET_BASE__" data-itp-url="__ITP_URL__">
+<div class="banner" role="note">
+  <div class="wrap">Applications for the Fall 2027 semester are still open. <a href="#apply">Apply now &rarr;</a></div>
+</div>
+
+<nav class="ptabs" aria-label="MSIS sections">
+  <div class="wrap">
+    <ul id="subnav">
+      <li><a href="#overview">Overview</a></li>
+      <li><a href="#why">Why Now</a></li>
+      <li><a href="#requirements">Requirements</a></li>
+      <li><a href="#curriculum">Courses</a></li>
+      <li><a href="#itp">ITP Capstone</a></li>
+      <li><a href="#careers">Alumni</a></li>
+      <li><a href="#recognition">Recognition</a></li>
+      <li><a href="#students">Current Students</a></li>
+      <li><a href="#faculty">Faculty</a></li>
+      <li><a href="#advisor">Advisor</a></li>
+      <li><a href="#apply">Apply</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section data-hero="" class="phero" aria-label="Program introduction">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <span class="photo-note">Placeholder art: replace with an MSIS student photo</span>
+  <div class="wrap">
+    <div class="pbox">
+      <div class="crumbs"><a href="https://cs.nyu.edu/dynamic/masters/prospective-overview/">Masters</a> / Prospective students</div>
+      <div class="merge play" id="merge">
+        <div class="m-row" aria-hidden="true">
+          <span class="m-pill m-cs">Computer Science</span>
+          <span class="m-plus">+</span>
+          <span class="m-pill m-biz">Business</span>
+        </div>
+        <h1 class="m-title">Information Systems</h1>
+      </div>
+      <div class="m-sub"><span class="m-line" aria-hidden="true"></span><span>Master of Science (MSIS)</span>
+        <button class="replay" type="button" id="replay" aria-label="Replay animation"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>Replay</button>
+      </div>
+      <p>A master's degree combining Computer Science at Courant <span class="plus">+</span> Business at <span style="white-space:nowrap">NYU Stern</span></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#apply">Apply for Fall 2027</a>
+        <a class="btn btn-outline" href="#curriculum">Explore courses</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+
+<!-- OVERVIEW -->
+<section class="section" id="overview">
+  <div class="wrap overview">
+    <div class="body">
+      <h2>Solving business problems with technology</h2>
+      <p>Given today's ubiquitous computing, organizations have a critical need for people who understand, in depth, both computers and business. Many influential technology leaders have strong expertise in technology and business strategy. Successful new products and information systems combine technical quality with smart business strategy, and building them takes clear communication between technical developers, business managers and users.</p>
+      <p>The MSIS program trains students in the core concepts of computing and business so graduates can develop successful careers in management positions that require deep technical skills.</p>
+      <p class="note">MSIS students take the same courses as Courant GSAS computer science graduate students and Stern MBA students. The program is the academic equivalent of an abbreviated combined CS Master's and MBA degree.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+        <div><h3>Computer science at Courant</h3><p>Algorithms, operating systems, databases, networks, cryptography and NLP, taught alongside GSAS CS students.</p></div>
+      </div>
+      <div class="pillar stern">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></div>
+        <div><h3>Business at Stern</h3><p>Leadership, finance, accounting, marketing, operations and technology management, in classes with Stern MBA students.</p></div>
+      </div>
+      <div class="pillar">
+        <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M15 20c0-2.2 1-4 3-4.6"/></svg></div>
+        <div><h3>Practice with real clients</h3><p>The Innovative Technology Projects course puts student teams on IT problems at local companies, non-profits and government agencies.</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="facts" aria-label="Program at a glance">
+      <div class="fact"><b>13</b><span>courses to complete the degree</span></div>
+      <div class="fact"><b>2</b><span>schools: Courant GSAS and NYU Stern</span></div>
+      <div class="fact"><b>1</b><span>real-world team capstone (ITP)</span></div>
+      <div class="fact"><b>3.0</b><span>minimum GPA each semester to stay in good standing</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY NOW -->
+<section class="section dark" id="why">
+  <div class="wrap">
+    <div class="why-grid">
+      <div>
+        <p class="eyebrow">Why MSIS, why now</p>
+        <h2 style="margin-top:12px">Ready for the autonomous business era</h2>
+        <p class="lede" style="margin-top:16px">Information systems play a critical role in business and society today. The MSIS program prepares you for the new autonomous business era.</p>
+        <ul class="why-points">
+          <li><span>Learn how to maintain business operational excellence and competitiveness.</span></li>
+          <li><span>Learn how to use a growing number of innovative technologies.</span></li>
+          <li><span>Study in a diverse community of MS students with different backgrounds, and learn from each other.</span></li>
+        </ul>
+      </div>
+      <figure class="quote">
+        <p>&ldquo;An MSIS degree is most often a more precious asset than an MBA today.&rdquo;</p>
+        <footer><b>Dr. Jean-Claude Franchitti</b><br>Associate Director of Graduate Studies for the CS MSIS program</footer>
+      </figure>
+    </div>
+
+    <p class="subhead">Where information systems fits in computing</p>
+    <div class="spectrum">
+      <div class="spec"><h3>Hardware</h3><div class="fields"><span>EE</span><span>CE</span></div><p>Computing foundations and devices.</p></div>
+      <div class="spec"><h3>Software</h3><div class="fields"><span>CS</span><span>SE</span></div><p>Computing technology: algorithms, systems and software.</p></div>
+      <div class="spec spec-hl"><h3>Organizational needs</h3><div class="fields"><span>IT</span><span class="is">IS</span><span>DS</span></div><p>Activity enabled by computing. IS focuses on digital transformation and intelligence.</p></div>
+    </div>
+    <p class="src">Based on the ACM/IEEE Computing Curricula 2020 view of computing disciplines. <a href="https://www.ccny.cuny.edu/sites/default/files/2023-10/ACM-IEEE--computing-fields-2020--excerpts.pdf">Source excerpt (PDF)</a></p>
+
+    <p class="subhead">Technology shifts MSIS students prepare for</p>
+    <div class="trend-wrap">
+      <div class="ttabs" role="tablist" aria-label="Trend area" id="trendTabs"></div>
+      <div class="tpanel" role="tabpanel" id="trendPanel" aria-live="polite"></div>
+    </div>
+    <p class="src">Trends from CB Insights Research, <i>Tech Trends 2026: 14 emerging trends to watch</i>. Course pairings are suggestions from the MSIS sample course list.</p>
+    <div class="gartner" aria-label="Gartner 2025 Hype Cycle highlights"><span>Machine customers</span><span>AI agents</span><span>Decision intelligence</span><span>Programmable money</span></div>
+    <p class="src">Innovations highlighted in the Gartner 2025 Hype Cycle for Emerging Technologies, which notes a shift toward AI that delivers consistent value inside business operations.</p>
+  </div>
+</section>
+
+<!-- REQUIREMENTS -->
+<section class="section tint" id="requirements">
+  <div class="wrap">
+    <div class="section-head wide">
+      <p class="eyebrow">Requirements in a nutshell</p>
+      <h2>13 courses across two schools</h2>
+      <p class="lede">The MSIS degree requires 13 courses (39 credits): 5 at the Stern School of Business, 5 in Computer Science, the ITP capstone and 2 electives at either school. Select a side of the bar to see how its courses break down.</p>
+    </div>
+    <div class="req-grid">
+      <div class="req-left">
+        <div class="splitbar" role="group" aria-label="Course split">
+          <button class="s" id="splitStern" aria-pressed="false" data-side="stern">Stern &middot; 5 courses</button>
+          <button class="k" id="splitCourant" aria-pressed="false" data-side="courant">Courant CS &middot; 5 courses</button>
+        </div>
+        <div class="split-caption"><span>Business</span><span>Computing</span></div>
+        <div class="req-detail" id="reqDetail" aria-live="polite">
+          <h3>How the 13 courses add up</h3>
+        </div>
+      </div>
+      <div class="req-box">
+        <h3>At a glance</h3>
+        <dl>
+          <dt>Courses</dt>
+          <dd><strong>13 courses (39 credits):</strong> 5 Stern, 5 Computer Science, the ITP course and 2 electives from CS or Stern. At most 21 credits can be taken at Stern.</dd>
+          <dt>Capstone</dt>
+          <dd><strong>Innovative Technology Projects (CSCI-GA.3812)</strong> is required. Teams solve IT problems for companies, nonprofits and public-sector organizations. <a href="__ITP_URL__">Course page</a></dd>
+          <dt>Standing</dt>
+          <dd><strong>GPA of 3.0 (B) or higher</strong> every semester, at least two-thirds of attempted courses completed, and the degree finished within five years.</dd>
+          <dt>Funding</dt>
+          <dd><strong>NYU does not provide financial aid</strong> to MSIS students.</dd>
+        </dl>
+        <a class="req-more" href="https://cs.nyu.edu/dynamic/masters/current-overview/requirements-for-masters-in-information-systems/">Full MSIS requirements &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="section" id="curriculum">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Sample courses</p>
+      <h2>Courses MSIS students typically take</h2>
+      <p class="lede">This is a partial list. See the <a href="https://cs.nyu.edu/dynamic/masters/current-overview/requirements-for-masters-in-information-systems/">MSIS requirements</a> page and the course catalog for every offered class.</p>
+    </div>
+
+    <div class="explorer-bar">
+      <div class="seg" role="group" aria-label="School">
+        <button aria-pressed="true" data-school="all">All</button>
+        <button aria-pressed="false" data-school="stern">Stern</button>
+        <button aria-pressed="false" data-school="courant">Courant CS</button>
+      </div>
+      <label class="search" for="courseSearch">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="courseSearch" type="search" placeholder="Search by name or code" aria-label="Search courses">
+      </label>
+    </div>
+    <div class="chips" id="chips" role="group" aria-label="Topic"></div>
+    <div class="courses" id="courses"></div>
+    <p class="foot-note"><span class="dot s" style="display:inline-block"></span> Stern School of Business &nbsp;&nbsp; <span class="dot k" style="display:inline-block"></span> Courant Computer Science</p>
+  </div>
+</section>
+
+<!-- ITP -->
+<section class="itp-band" id="itp">
+  <div>
+    <div class="itp">
+      <div class="left">
+        <p class="eyebrow">Required capstone &middot; CSCI-GA.3812</p>
+        <h2>Innovative Technology Projects</h2>
+        <p class="lede">Real customers, real projects, real delivery. Teams of 3&ndash;4 students spend 12&ndash;14 weeks solving a practical business problem for a company, public-sector organization or nonprofit.</p>
+        <div class="partners" aria-label="Project partner types">
+          <span>Corporations</span><span>Non-profits</span><span>Government agencies</span>
+        </div>
+        <div class="cta-row" style="margin-top:8px">
+          <a class="btn btn-primary" href="__ITP_URL__">Explore the ITP course</a>
+          <a class="btn" style="border-color:var(--line);color:var(--fg)" href="__ITP_URL__#requirements">ITP requirements</a>
+        </div>
+      </div>
+      <div class="right">
+        <h3>Typical project steps</h3>
+        <ol class="itp-steps">
+          <li><span><b>Inception:</b> understand the organization, its goals, users and systems.</span></li>
+          <li><span><b>Elaboration:</b> design a solution from the requirements.</span></li>
+          <li><span><b>Construction:</b> build a prototype, using GenAI code generation where it helps.</span></li>
+          <li><span><b>Deployment:</b> demonstrate, document and finalize the solution with the customer.</span></li>
+        </ol>
+        <p style="font-size:.85rem;color:#f1d0d0">8&ndash;10 projects every semester with 25&ndash;30 organizations a year. Offered every Fall, Spring and Summer since 1995.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CAREER OUTCOMES -->
+<section class="section" id="careers">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Career outcomes</p>
+      <h2>Where our alumni work</h2>
+      <p class="lede">MSIS graduates move into management roles that need deep technical skill, at software companies, in corporate IT and in consulting.</p>
+    </div>
+
+    <div class="stats" id="alumniStats"></div>
+
+    <div class="wall-bar">
+      <h3>Internship companies <span class="co-count" id="coCount"></span></h3>
+      <label class="search" for="coSearch">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="coSearch" type="search" placeholder="Search companies" aria-label="Search internship companies">
+      </label>
+    </div>
+    <p class="lede" style="margin-bottom:16px">Students have interned at companies across technology, finance, healthcare, media and consumer brands.</p>
+    <div class="letters" id="coLetters" role="group" aria-label="Filter by first letter"></div>
+    <ul class="co-grid" id="coGrid"></ul>
+    <button class="btn btn-outline co-more" type="button" id="coMore"></button>
+    <div class="ph-note" id="wallNote">Draft: outcome figures and alumni stories still need real data in the <code>ALUMNI</code> section of the page script.</div>
+
+    <div class="wall-bar"><h3>Alumni spotlights</h3></div>
+    <div class="spots" id="spots"></div>
+
+    <div class="roles-block">
+      <div class="wall-bar" style="margin-top:0"><h3>Typical roles</h3></div>
+      <div class="careers">
+        <div class="tabs" role="tablist" aria-label="Employer type" id="careerTabs"></div>
+        <div class="panel" role="tabpanel" id="careerPanel" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RECOGNITION -->
+<section class="section" id="recognition" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Recognition</p>
+      <h2>What analysts say about the program</h2>
+      <p class="lede">Rankings, analyst coverage and press about the MSIS program and NYU.</p>
+    </div>
+    <div class="hl-tiles" id="hlTiles"></div>
+    <div class="wall-bar"><h3>Analyst &amp; press perspectives</h3></div>
+    <div class="quotes" id="quotes"></div>
+    <div class="ph-note" id="recNote">Draft: add rankings, analyst quotes and highlight stories to the <code>RECOGNITION</code> data in the page script. Placeholders show until then. Use only published sources you can link to.</div>
+  </div>
+  <div class="ranks" id="ranksBand">
+    <div class="wrap ranks-inner">
+      <div class="ranks-list" id="ranks"></div>
+      <a class="btn ranks-btn" id="ranksMore" href="#recognition">More rankings</a>
+    </div>
+  </div>
+</section>
+
+<!-- COMMUNITY -->
+<section class="section dark" id="community">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Your future of work</p>
+      <h2>Bring your own self</h2>
+      <p class="lede">The future of work is not about getting a degree by all means. It takes a diverse set of skills to measure up to the competition.</p>
+    </div>
+    <div class="byos">
+      <div><h3>Add value</h3><p>Be able to solve business or social problems and add value.</p></div>
+      <div><h3>Compute responsibly</h3><p>Responsible computing starts with ethical and responsible people.</p></div>
+      <div><h3>Use every resource</h3><p>The MS programs give you access to business, computing and other much-needed resources.</p></div>
+    </div>
+    <div class="tips"><span>Focus on learning how to learn</span><span>Always ask yourself the W6 questions</span><span>Now is the time to prepare</span></div>
+  </div>
+</section>
+
+<!-- CURRENT STUDENTS -->
+<section class="section tint" id="students">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Current students</p>
+      <h2>Resources for MSIS students</h2>
+      <p class="lede">Everything you need once you are in the program, from degree rules to registration.</p>
+    </div>
+    <div class="wall-bar" style="margin-top:0">
+      <h3>Meet current MSIS students <a href="__STUDENTS_URL__" style="font:600 .9rem var(--body);text-transform:none;letter-spacing:0;color:var(--red);margin-left:8px">View all profiles &rarr;</a></h3>
+      <label class="search" for="stuSearch">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        <input id="stuSearch" type="search" placeholder="Search by name" aria-label="Search current students">
+      </label>
+    </div>
+    <div class="chips" id="stuCohorts" role="group" aria-label="Cohort"></div>
+    <div class="stu-grid" id="stuGrid"></div>
+    <div class="ph-note" id="stuNote">Draft: add enrolled students to the <code>STUDENTS</code> list in the page script (name, cohort, LinkedIn URL). List only students who have agreed to appear on the page.</div>
+
+    <p class="group-label" style="margin-top:48px">Incoming students</p>
+    <div class="links-grid">
+      <a class="lcard" href="https://cs.nyu.edu/"><b>Checklist</b><span>Steps to complete before your first semester.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/"><b>Orientation</b><span>Program orientation for new master's students.</span></a>
+    </div>
+    <p class="group-label">Current students</p>
+    <div class="links-grid">
+      <a class="lcard" href="https://cs.nyu.edu/dynamic/masters/current-overview/requirements-for-masters-in-information-systems/"><b>MSIS requirements</b><span>Degree rules and course planning.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/dynamic/masters/current-overview/student-advisement/"><b>Student advisement</b><span>Advisor approval, and who your advisor is.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/dynamic/masters/current-overview/registration-information-for-masters-students/"><b>Registration</b><span>How and when to register for Courant and Stern courses.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/dynamic/masters/current-overview/ms-internships/"><b>Internships</b><span>Internship rules for master's students.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/dynamic/masters/current-overview/research-opportunities/"><b>Research</b><span>Research opportunities in the department.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/dynamic/masters/current-overview/policy-rules/"><b>Academic integrity policy</b><span>Department and university policies.</span></a>
+      <a class="lcard" href="https://cs.nyu.edu/dynamic/masters/current-overview/forms/"><b>Forms</b><span>Department forms for master's students.</span></a>
+      <a class="lcard" href="#faq"><b>FAQ</b><span>Common questions about the MSIS program.</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- FACULTY -->
+<section class="section" id="faculty">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Faculty</p>
+      <h2>Who teaches in the MSIS</h2>
+      <p class="lede">MSIS students learn from Courant computer science faculty and NYU Stern business faculty.</p>
+    </div>
+    <div class="people" id="facultyList"></div>
+    <div class="ph-note" id="facultyNote">Draft: add faculty names, titles and courses to the <code>FACULTY</code> data in the page script.</div>
+  </div>
+</section>
+
+<!-- ADVISOR -->
+<section class="section tint" id="advisor">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Student advisement</p>
+      <h2>Your MSIS advisor</h2>
+      <p class="lede">All Master's Computer Science and Information Systems students, and non-degree students, need advisor approval before they can register for courses.</p>
+    </div>
+
+    <div class="adv-top">
+      <div class="adv-steps">
+        <h3>How advisor approval works</h3>
+        <ol>
+          <li>Advisor approval begins about six weeks before registration opens.</li>
+          <li>The department emails instructions to students each semester.</li>
+          <li>Review the course schedule for the upcoming semester so you know which courses you want to take.</li>
+          <li>Get approval from your advisor, then register.</li>
+        </ol>
+        <p class="adv-note"><b>Summer:</b> you do not need advisor approval. To register for a summer course, email your advisor and ask them to remove your advisor approval hold. You can still email your advisor to request a meeting about your progress and plans.</p>
+      </div>
+      <div class="finder">
+        <h3>Find your advisor</h3>
+        <p>Your advisor depends on the first letter of your last name.</p>
+        <label for="lastName" class="finder-label">Your last name</label>
+        <input id="lastName" type="text" autocomplete="family-name" placeholder="e.g. Nguyen">
+        <p class="finder-out" id="finderOut" aria-live="polite">A&ndash;M: Betty Tsang &middot; N&ndash;Z: Cristina Domingo</p>
+      </div>
+    </div>
+
+    <p class="group-label">Advisors by last name</p>
+    <div class="contacts two">
+      <div class="contact" data-range="A-M">
+        <img class="contact-photo" src="__ASSET_BASE__/images/faculty/betty-tsang.jpg" alt="Photo of Betty Tsang">
+        <div class="contact-info">
+        <span class="range">Last names A&ndash;M</span>
+        <h3>Betty Tsang</h3>
+        <p class="crole">Assistant Director, Academic Affairs, Graduate Programs</p>
+        <dl><dt>Office</dt><dd>Room 326, Warren Weaver Hall</dd><dt>Phone</dt><dd>(212) 998-3061</dd><dt>Email</dt><dd><span class="mail">btsang@cs.nyu.edu</span><button class="copy" type="button" data-copy="btsang@cs.nyu.edu">Copy</button></dd></dl>
+        </div>
+      </div>
+      <div class="contact" data-range="N-Z">
+        <!-- Photo: add assets/images/faculty/cristina-domingo.jpg and replace this div with <img class="contact-photo" src="__ASSET_BASE__/images/faculty/cristina-domingo.jpg" alt="Photo of Cristina Domingo"> -->
+        <div class="contact-photo ini" aria-hidden="true">CD</div>
+        <div class="contact-info">
+        <span class="range">Last names N&ndash;Z</span>
+        <h3>Cristina Domingo</h3>
+        <p class="crole">Program Administrator, Graduate Programs</p>
+        <dl><dt>Office</dt><dd>Room 324, Warren Weaver Hall</dd><dt>Phone</dt><dd>(212) 998-3064</dd><dt>Email</dt><dd><span class="mail">cdomingo@cs.nyu.edu</span><button class="copy" type="button" data-copy="cdomingo@cs.nyu.edu">Copy</button></dd></dl>
+        </div>
+      </div>
+    </div>
+
+    <p class="group-label">Program leadership</p>
+    <div class="contacts two">
+      <div class="contact lead">
+        <img class="contact-photo" src="__ASSET_BASE__/images/faculty/jean-claude-franchitti.jpg" alt="Photo of Professor Jean-Claude Franchitti">
+        <div class="contact-info">
+        <span class="range">MSIS program</span>
+        <h3>Professor Jean&#8209;Claude Franchitti</h3>
+        <p class="crole">Associate Director of Graduate Studies for the CS Master's program in Information Systems</p>
+        <dl><dt>Office</dt><dd>Room 309, Warren Weaver Hall</dd><dt>Phone</dt><dd>(212) 998-3014</dd><dt>Email</dt><dd><span class="mail">jcf@cs.nyu.edu</span><button class="copy" type="button" data-copy="jcf@cs.nyu.edu">Copy</button></dd></dl>
+        </div>
+      </div>
+    </div>
+    <p class="src" style="color:var(--muted)">Details from the department's <a style="color:var(--red)" href="https://cs.nyu.edu/dynamic/masters/current-overview/student-advisement/">Student Advisement</a> page.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Good to know</p>
+      <h2>Frequently asked questions</h2>
+    </div>
+    <div class="faq">
+      <details open><summary>How is MSIS different from the MSCS?</summary><p>MSIS splits coursework between Courant computer science and Stern business courses, and adds the required Innovative Technology Projects capstone. It is the academic equivalent of an abbreviated combined CS Master's and MBA degree.</p></details>
+      <details><summary>Do MSIS students take classes with MBA students?</summary><p>Yes. MSIS students draw from the same courses as Courant GSAS computer science graduate students and Stern MBA students.</p></details>
+      <details><summary>Is financial aid available?</summary><p>No. NYU does not provide financial aid to MSIS students.</p></details>
+      <details><summary>What GPA do I need to stay in the program?</summary><p>Students must maintain good standing with a GPA of at least 3.0 (B) each semester.</p></details>
+      <details><summary>Where can I find the full degree requirements?</summary><p>See the <a href="https://cs.nyu.edu/dynamic/masters/current-overview/requirements-for-masters-in-information-systems/">MSIS requirements</a> page under Current Students, or contact the department.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- APPLY -->
+<section class="apply" id="apply">
+  <div class="wrap">
+    <div>
+      <h2>Applications for Fall 2027 are open</h2>
+      <p>Join the program that teaches computing and business side by side.</p>
+    </div>
+    <div class="cta-row" style="margin-top:0">
+      <a class="btn btn-light" href="https://cs.nyu.edu/dynamic/masters/prospective-overview/masters-of-science-in-information-systems-msis/">Apply now</a>
+    </div>
+  </div>
+</section>
+
+</main>
+</div>
+<script src="__ASSET_BASE__/msis-cms.js"></script>
