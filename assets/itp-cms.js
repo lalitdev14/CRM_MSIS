@@ -80,10 +80,10 @@
     var r=cv.getBoundingClientRect(), d=window.devicePixelRatio||1, w=r.width, h=r.height;
     cv.width=w*d; cv.height=h*d; var g=cv.getContext("2d"); g.scale(d,d);
     var sky=g.createLinearGradient(0,0,0,h);
-    sky.addColorStop(0,"#2b0a3d"); sky.addColorStop(.45,"#6e1a3a"); sky.addColorStop(.8,"#c4483f"); sky.addColorStop(1,"#e88a5a");
+    sky.addColorStop(0,"#2b0a3d"); sky.addColorStop(.45,"#4a0f7a"); sky.addColorStop(.8,"#7a2bbf"); sky.addColorStop(1,"#b56ee8");
     g.fillStyle=sky; g.fillRect(0,0,w,h);
     var seed=7; function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647}
-    [[.55,"#3d1528",.55],[.35,"#1f0b17",.85]].forEach(function(L){
+    [[.55,"#2a0f45",.55],[.35,"#160629",.85]].forEach(function(L){
       var x=0; while(x<w){
         var bw=24+rnd()*70, bh=h*(L[0]*(.35+rnd()*.9)); if(rnd()<.08) bh*=1.5;
         g.fillStyle=L[1]; g.fillRect(x,h-bh,bw-2,bh);

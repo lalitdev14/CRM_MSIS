@@ -136,7 +136,8 @@ def tokenize_links(html):
     return html
 
 
-FONT = '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700;800&display=swap">'
+FONT = ('<link rel="stylesheet" href="https://courant.nyu.edu/static/cims/ui/css/fonts.css">\n'
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">')
 
 
 def snippet(page, css_files, js_files, label):
