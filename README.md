@@ -15,6 +15,24 @@ our side menu). In-page tabs (Overview, Why Now, ...) stay at the top of each pa
 cannot change the department's header, footer or other pages. Dark-mode rules are removed
 so the content always matches a light CMS theme.
 
+## Quickest: no uploads (`standalone/`)
+
+If your CMS admin has **Snippets** but no media library (Filer), use the files in
+`standalone/`. Each one has the styles, scripts and photos built in, so nothing needs
+uploading.
+
+1. In **Django administration → Snippets → Add**, give it a name (e.g. "MSIS page").
+2. Open `standalone/msis-snippet.html` in a text editor and replace the page URLs:
+   `__MSIS_URL__`, `__ITP_URL__`, `__STUDENTS_URL__` (use `#` if the page doesn't exist yet).
+3. Paste the whole file into the snippet's **HTML** field and save.
+4. Open the page in the CMS, switch to **Structure**, click **+** on the content
+   placeholder, choose **Snippet** and pick "MSIS page". Save, check it, then publish.
+5. Repeat with `standalone/itp-snippet.html` for the ITP page.
+
+To change a photo later, rebuild with `build.py` (photos are embedded when it runs).
+
+## With uploads (smaller pages)
+
 ## 1. Upload the assets
 
 Upload the whole `assets/` folder somewhere the site serves files from, for example:

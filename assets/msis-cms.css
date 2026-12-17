@@ -85,13 +85,6 @@
 .msis-page .banner{background:var(--nyu);color:#fff}
 .msis-page .banner .wrap{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;padding-block:10px;font-weight:600;font-size:.95rem;text-align:center}
 .msis-page .banner a{color:var(--nyu);background:#fff;font-weight:700;text-decoration:none;padding:6px 14px;border-radius:var(--radius)}
-.msis-page .prog{background:var(--bg)}
-.msis-page .prog .wrap{padding-block:28px 6px}
-.msis-page .prog .crumbs{font-size:.85rem;color:var(--muted);margin-bottom:6px}
-.msis-page .prog .crumbs a{color:var(--muted);text-decoration:none}
-.msis-page .prog .crumbs a:hover{color:var(--accent);text-decoration:underline}
-.msis-page .prog h1{font:300 clamp(2.2rem,5.5vw,3.6rem)/1.1 var(--display);letter-spacing:-.01em;color:var(--fg)}
-.msis-page .prog h1 small{display:block;font-size:.34em;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:10px}
 .msis-page .ptabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
 .msis-page .ptabs ul{display:flex;list-style:none;margin:0;padding:10px 0;overflow-x:auto;scrollbar-width:none}
 .msis-page .ptabs ul::-webkit-scrollbar{display:none}
@@ -313,11 +306,6 @@
 .msis-page .stat span{color:var(--muted);font-size:.93rem;line-height:1.4}
 .msis-page .wall-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:48px 0 16px}
 .msis-page .wall-bar h3{font:800 1.45rem/1.15 var(--display);text-transform:uppercase;letter-spacing:-.005em}
-.msis-page #wallFilter{display:flex;flex-wrap:wrap;border-radius:18px;max-width:100%}
-.msis-page .wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
-.msis-page .emp{min-height:92px;display:grid;place-items:center;text-align:center;padding:14px;border:1px solid var(--line);background:var(--card);font-weight:700;font-size:1.02rem}
-.msis-page .emp small{display:block;font-weight:400;font-size:.78rem;color:var(--muted);margin-top:4px}
-.msis-page .emp.ph{border-style:dashed;color:var(--muted);font-weight:600;background:var(--band)}
 .msis-page .ph-note{margin-top:14px;padding:14px 16px;border:1px dashed var(--stern);background:var(--stern-soft);color:var(--fg);font-size:.93rem}
 .msis-page .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,240px));gap:16px;justify-content:start}
 .msis-page .spot{border:1px solid var(--line);background:var(--card);padding:22px;display:grid;gap:12px;align-content:start}
@@ -397,13 +385,6 @@
 .msis-page .person .tags a{color:var(--accent)}
 .msis-page .person.ph{border-style:dashed}
 .msis-page .advisor{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
-.msis-page .adv-card{padding:28px;border:1px solid var(--line);background:var(--card);display:grid;gap:14px}
-.msis-page .adv-card dl{display:grid;grid-template-columns:110px 1fr;gap:10px 16px;margin:0}
-.msis-page .adv-card dt{font-size:.82rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
-.msis-page .adv-card dd{margin:0}
-.msis-page .topics{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.msis-page .topics li{display:grid;grid-template-columns:22px 1fr;gap:10px;padding:14px 16px;border:1px solid var(--line);background:var(--card)}
-.msis-page .topics li::before{content:"";width:8px;height:8px;margin-top:8px;background:var(--accent);transform:rotate(45deg)}
 @media (max-width:860px){.msis-page .advisor{grid-template-columns:1fr}}
 .msis-page .adv-top{display:grid;grid-template-columns:1.3fr .7fr;gap:20px;align-items:start;margin-bottom:40px}
 .msis-page .adv-steps,.msis-page .finder{padding:26px;border:1px solid var(--line);background:var(--card);min-width:0}
@@ -536,7 +517,6 @@
 @media (max-width:560px){.msis-page .foot-main{grid-template-columns:1fr}
 .msis-page .foot-word{font-size:1.7rem}
 .msis-page .fbtn{padding:14px 20px;font-size:1rem}}
-.msis-page .draft-flag{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;background:#330662;color:#fff;font:600 .78rem var(--body);letter-spacing:.06em;text-transform:uppercase;padding:8px 12px;border-radius:var(--radius);opacity:.85}
 .msis-page .concept{background:#1d1824;color:#fff;font:600 .9rem/1.4 var(--body);text-align:center;padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 @media (max-width:520px){.msis-page .stu-grid,.msis-page .spots,.msis-page .people,.msis-page .contacts{justify-content:center}}
 /* CMS: no side menu here, so keep the in-page tabs visible at every width */

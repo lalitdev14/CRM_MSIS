@@ -17,6 +17,7 @@ the CMS site provides) and use placeholder tokens for URLs:
   __ITP_URL__      the CMS page URL of the ITP page, e.g. /msis/itp/
   __STUDENTS_URL__ the CMS page URL of the student profiles page
 """
+import base64
 import os
 import re
 import shutil
@@ -29,6 +30,11 @@ SCOPE = ".msis-page"
 
 def read(path):
     with open(os.path.join(SRC, path), encoding="utf-8") as f:
+        return f.read()
+
+
+def read_out(path):
+    with open(os.path.join(HERE, path), encoding="utf-8") as f:
         return f.read()
 
 
@@ -174,6 +180,35 @@ def tokenize_js(js):
     return js
 
 
+def data_uri(rel):
+    """Image file as a data: URI, so a snippet needs no uploaded files."""
+    path = os.path.join(SRC, rel)
+    mime = "image/png" if rel.endswith(".png") else "image/jpeg"
+    with open(path, "rb") as f:
+        return "data:%s;base64,%s" % (mime, base64.b64encode(f.read()).decode())
+
+
+def embed_images(text):
+    """Replace every assets/images/... path with the image itself."""
+    return re.sub(r'(?:__ASSET_BASE__/|MSIS_ASSET_BASE\+"/|assets/)(images/[\w./-]+\.(?:jpg|jpeg|png))',
+                  lambda m: ('"' if m.group(0).startswith("MSIS") else "") + data_uri("assets/" + m.group(1))
+                  if os.path.exists(os.path.join(SRC, "assets", m.group(1))) else m.group(0), text)
+
+
+def standalone(snip, css, js):
+    """All-in-one snippet: styles, scripts and photos inside the HTML (no uploads)."""
+    snip = re.sub(r'<link rel="stylesheet" href="__ASSET_BASE__/[^"]+">\n', "", snip)
+    snip = re.sub(r'<script src="__ASSET_BASE__/[^"]+"></script>\n', "", snip)
+    snip = snip.replace(' data-asset-base="__ASSET_BASE__"', "")
+    snip = re.sub(r"<!-- Photo:.*?-->\n?", "", snip)   # editor notes about photos not yet added
+    snip = snip.replace("Replace __ASSET_BASE__, __MSIS_URL__", "Self-contained: no files to upload. Replace __MSIS_URL__")
+    snip = snip.replace('<div class="msis-page"', "<style>\n" + css + "\n</style>\n<div class=\"msis-page\"", 1)
+    out = embed_images(snip.rstrip("\n")) + "\n<script>\n" + embed_images(js) + "\n</script>\n"
+    # djangocms-snippet renders the HTML as a Django template: make sure nothing looks like a tag.
+    assert "{{" not in out and "{%" not in out, "template syntax found"
+    return out
+
+
 def main():
     if os.path.isdir(OUT_ASSETS):
         shutil.rmtree(OUT_ASSETS)
@@ -206,6 +241,11 @@ def main():
     itp = snippet(read("itp.html"), ["msis-cms.css", "itp-cms.css"], ["itp-cms.js"], "ITP course page")
     write("msis-snippet.html", msis)
     write("itp-snippet.html", itp)
+
+    # Self-contained versions for sites without a media library: paste and go.
+    msis_css = read_out("assets/msis-cms.css")
+    write("standalone/msis-snippet.html", standalone(msis, msis_css, read_out("assets/msis-cms.js")))
+    write("standalone/itp-snippet.html", standalone(itp, msis_css + "\n" + read_out("assets/itp-cms.css"), read_out("assets/itp-cms.js")))
 
     # Local previews: the snippet inside a deliberately conflicting fake CMS page
     shell = read_preview_shell()
