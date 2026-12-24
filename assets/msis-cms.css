@@ -72,8 +72,8 @@
 .msis-page .head-search input{width:100%;font:400 16px var(--chrome);padding:11px 40px 11px 16px;border:1px solid #c9c4cf;border-radius:3px;background:var(--bg);color:var(--fg)}
 .msis-page .head-search svg{position:absolute;right:14px;top:50%;transform:translateY(-50%);color:var(--muted);pointer-events:none}
 .msis-page .menu-btn{display:none;margin-left:auto;background:none;border:1px solid var(--line);color:var(--fg);border-radius:3px;padding:9px 14px;font:600 14.4px var(--chrome);cursor:pointer}
-@container msis (max-width:1440px){.msis-page .brand-dept{display:none}}
-@container msis (max-width:1240px){.msis-page .menu-btn{display:block}
+.msis-page .brand-dept{display:none}
+@container msis (max-width:1340px){.msis-page .menu-btn{display:block}
 .msis-page .site-head .wrap{flex-wrap:wrap;padding-block:16px}
 .msis-page .site-nav{display:none;flex-basis:100%;order:3}
 .msis-page .site-nav.open{display:block}
