@@ -21,9 +21,10 @@ change the rest of the site.
 Links between the two pages are relative, so nothing needs filling in:
 
 1. Create the MSIS page anywhere in the tree.
-2. Create the ITP page as a **child of the MSIS page** with the slug `itp`.
+2. Create the ITP page **next to the MSIS page** (both under MSIS), with the slug `itp`.
+   The MSIS page is `.../masters-of-science-in-information-systems-msis/program-overview/`.
 
-The MSIS page links to `itp/`, and the ITP page links back with `../`.
+The MSIS page links to `../itp/`, and the ITP page links back with `../program-overview/`.
 
 ## Add a page (no uploads)
 

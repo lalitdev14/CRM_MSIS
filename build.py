@@ -152,10 +152,12 @@ def whole_of(page):
     return re.sub(r"<!-- Hero photo:.*?-->\n", "", html)
 
 
-# Page addresses relative to each other: the ITP page is a child page of the MSIS page,
-# with the slug "itp" (Django CMS page URLs end in "/").
-LINKS = {"msis": {"index.html": "./", "itp.html": "itp/"},
-         "itp": {"index.html": "../", "itp.html": "./"}}
+# Page addresses relative to each other. On cs.nyu.edu both pages sit side by side under MSIS:
+#   .../masters-of-science-in-information-systems-msis/program-overview/   (MSIS page)
+#   .../masters-of-science-in-information-systems-msis/itp/                (ITP page)
+# Django CMS page URLs end in "/".
+LINKS = {"msis": {"index.html": "./", "itp.html": "../itp/"},
+         "itp": {"index.html": "../program-overview/", "itp.html": "./"}}
 
 
 def tokenize_links(html, page):
@@ -237,7 +239,7 @@ JS_SETTINGS = (
     "// Settings come from the snippet's wrapper: <div class=\"msis-page\" data-asset-base=... data-itp-url=...>\n"
     "var MSIS_ROOT=document.querySelector('.msis-page')||document.body;\n"
     "var MSIS_ASSET_BASE=(MSIS_ROOT.getAttribute('data-asset-base')||'assets').replace(/\\/$/,'');\n"
-    "var MSIS_ITP_URL=MSIS_ROOT.getAttribute('data-itp-url')||'itp/';\n"
+    "var MSIS_ITP_URL=MSIS_ROOT.getAttribute('data-itp-url')||'../itp/';\n"
 )
 
 

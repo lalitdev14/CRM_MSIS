@@ -29,7 +29,7 @@
 // Settings come from the snippet's wrapper: <div class="msis-page" data-asset-base=... data-itp-url=...>
 var MSIS_ROOT=document.querySelector('.msis-page')||document.body;
 var MSIS_ASSET_BASE=(MSIS_ROOT.getAttribute('data-asset-base')||'assets').replace(/\/$/,'');
-var MSIS_ITP_URL=MSIS_ROOT.getAttribute('data-itp-url')||'itp/';
+var MSIS_ITP_URL=MSIS_ROOT.getAttribute('data-itp-url')||'../itp/';
 /* MSIS page content. Edit these lists to update the page.
    Sections with an empty list stay hidden. */
 
@@ -189,7 +189,7 @@ var careers = [
   const side = $("sideMenu");
   if (side) {
     const page = side.dataset.page || "msis";
-    const M = page === "msis" ? "" : "../";   // MSIS page prefix
+    const M = page === "msis" ? "" : "../program-overview/";   // MSIS page prefix
     const I = page === "itp" ? "" : MSIS_ITP_URL;      // ITP page prefix
     const D = "https://cs.nyu.edu/dynamic/masters/current-overview/";
     const groups = [
