@@ -18,9 +18,13 @@
       if (up !== document.body) up.style.cssText += ";" + reset;
     }
     document.body.style.background = "#fff";
+    // Keep the sticky side menu below the CMS toolbar (shown only to editors).
+    const bar = document.querySelector(".cms-toolbar") || document.getElementById("cms-top");
+    root.style.setProperty("--cms-top", (bar && bar.offsetHeight ? bar.getBoundingClientRect().bottom : 0) + "px");
   };
   hide();                                               // now, for what is already on the page
   document.addEventListener("DOMContentLoaded", hide);  // again, for what the template adds below it
+  addEventListener("resize", hide);
 })();
 // Settings come from the snippet's wrapper: <div class="msis-page" data-asset-base=... data-itp-url=...>
 var MSIS_ROOT=document.querySelector('.msis-page')||document.body;

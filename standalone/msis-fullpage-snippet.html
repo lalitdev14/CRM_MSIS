@@ -334,7 +334,7 @@
 @container msis (max-width:860px){.msis-page .byos{grid-template-columns:1fr}
 .msis-page .byos > div{border-left:0;border-top:1px solid rgba(255,255,255,.18)}
 .msis-page .byos > div:first-child{border-top:0}}
-.msis-page .layout{display:grid;grid-template-columns:250px minmax(0,1fr)}
+.msis-page .layout{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1360px;margin-inline:auto}
 .msis-page .content{min-width:0}
 .msis-page .side{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;max-height:100vh;overflow-y:auto;border-right:1px solid var(--line);background:var(--bg);padding-block:32px;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:20px}
 .msis-page .side h4{font:700 11.52px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
@@ -487,6 +487,7 @@
 @container msis (max-width:520px){.msis-page .stu-grid,.msis-page .spots,.msis-page .people,.msis-page .contacts{justify-content:center}}
 /* CMS full page: keep the side menu and content at their own widths if the site theme sizes .side or main */
 .msis-page .layout>.side,.msis-page .layout>main{width:auto;max-width:none;min-width:0;float:none;flex:none;margin:0}
+.msis-page .layout>.side{top:var(--cms-top,0px);max-height:calc(100vh - var(--cms-top,0px))}
 
 </style>
 <div class="msis-page msis-full" data-itp-url="itp/">
@@ -1016,9 +1017,13 @@
       if (up !== document.body) up.style.cssText += ";" + reset;
     }
     document.body.style.background = "#fff";
+    // Keep the sticky side menu below the CMS toolbar (shown only to editors).
+    const bar = document.querySelector(".cms-toolbar") || document.getElementById("cms-top");
+    root.style.setProperty("--cms-top", (bar && bar.offsetHeight ? bar.getBoundingClientRect().bottom : 0) + "px");
   };
   hide();                                               // now, for what is already on the page
   document.addEventListener("DOMContentLoaded", hide);  // again, for what the template adds below it
+  addEventListener("resize", hide);
 })();
 // Settings come from the snippet's wrapper: <div class="msis-page" data-asset-base=... data-itp-url=...>
 var MSIS_ROOT=document.querySelector('.msis-page')||document.body;
