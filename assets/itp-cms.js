@@ -67,71 +67,6 @@
 
   window.U = { $, esc, ini, isLi, uniq, val, av, pick, chips, tabs, LI };
 
-  // ---------- Side menu: one definition for every page ----------
-  // <aside id="sideMenu" data-page="msis|itp|students"> decides which group opens.
-  const side = $("sideMenu");
-  if (side) {
-    const page = side.dataset.page || "msis";
-    const M = page === "msis" ? "" : "index.html";   // MSIS page prefix
-    const I = page === "itp" ? "" : "itp.html";      // ITP page prefix
-    const D = "https://cs.nyu.edu/dynamic/masters/current-overview/";
-    const groups = [
-      ["MSIS program", [
-        ["Overview", M + "#overview"],
-        ["Why Now", M + "#why"],
-        ["Requirements", M + "#requirements"],
-        ["Courses", M + "#curriculum"],
-        ["ITP Capstone", M + "#itp", "itp", page === "itp", [
-          ["ITP course page", "itp.html", page === "itp"],
-          ["Experience", I + "#experience"],
-          ["Career pathway", I + "#career"],
-          ["Approach", I + "#approach"],
-          ["What you practice", I + "#practice"],
-          ["Course details", I + "#details"],
-          ["ITP requirements", I + "#requirements"]]]]],
-      ["People", [
-        ["Alumni", M + "#careers"],
-        ["Recognition", M + "#recognition"],
-        ["Current Students", M + "#students", "cur", page === "students", [
-          ["Student profiles", "students.html", page === "students"],
-          ["MSIS Requirements", D + "requirements-for-masters-in-information-systems/"],
-          ["Student Advisement", D + "student-advisement/"],
-          ["Registration", D + "registration-information-for-masters-students/"],
-          ["Internships", D + "ms-internships/"],
-          ["Research", D + "research-opportunities/"],
-          ["Academic Integrity Policy", D + "policy-rules/"],
-          ["Forms", D + "forms/"],
-          ["FAQ", D + "faqs-for-current-masters-students/"]]],
-        ["Faculty", M + "#faculty"],
-        ["Advisor", M + "#advisor"]]]
-    ];
-    const chev = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-    const link = ([t, href, here]) => `<li><a href="${href}"${here === true ? ' class="active" aria-current="page"' : ""}>${esc(t)}</a></li>`;
-    // An item with a sub-list: the label goes to its section, the arrow opens the list.
-    const item = it => {
-      const [t, href, id, open, sub] = it;
-      if (!sub) return link(it);
-      return `<li class="has-sub"><div class="sub-head${open ? " open" : ""}"><a class="sub-link" href="${href}">${esc(t)}</a>` +
-        `<button class="sub-toggle" type="button" aria-expanded="${open}" aria-controls="sub-${id}" aria-label="Show ${esc(t)} links">${chev}</button></div>` +
-        `<ul class="sub" id="sub-${id}"${open ? "" : " hidden"}>${sub.map(link).join("")}</ul></li>`;
-    };
-    side.innerHTML = groups.map(([title, items]) => `<h4>${title}</h4><ul>${items.map(item).join("")}</ul>`).join("") +
-      `<a class="side-apply" href="${M}#apply">Apply for Fall 2027</a>`;
-
-    /** Open or close a sub-list. */
-    const toggle = (btn, open) => {
-      btn.setAttribute("aria-expanded", open);
-      btn.parentNode.classList.toggle("open", open);
-      $(btn.getAttribute("aria-controls")).hidden = !open;
-    };
-    side.querySelectorAll(".sub-toggle").forEach(b => b.onclick = () => toggle(b, b.getAttribute("aria-expanded") !== "true"));
-    side.querySelectorAll(".sub-link").forEach(a => a.addEventListener("click", () => toggle(a.nextElementSibling, true)));
-  }
-
-  // ---------- Mobile menu ----------
-  const btn = $("menuBtn"), nav = $("siteNav");
-  if (btn && nav) btn.onclick = () => btn.setAttribute("aria-expanded", nav.classList.toggle("open"));
-
   // ---------- Hero: photo from data-hero, otherwise a drawn skyline ----------
   const hero = document.querySelector(".phero[data-hero]");
   if (hero && hero.dataset.hero) {
@@ -139,13 +74,11 @@
     img.onload = () => {
       hero.style.backgroundImage = `url('${hero.dataset.hero}')`;
       hero.classList.add("has-photo");
-      const note = hero.querySelector(".photo-note");
-      if (note) note.hidden = true;
     };
     img.src = hero.dataset.hero;
   }
 
-  /** Draw the placeholder skyline (two rows of buildings with lit windows). */
+  /** Draw the hero skyline (two rows of buildings with lit windows). */
   const sky = () => {
     const cv = $("sky");
     if (!cv) return;

@@ -69,4 +69,3 @@
 .msis-page .aspect li::before{content:"";width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--accent-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a6252a' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E") center/11px no-repeat}
 .msis-page .aspect.biz li::before{background-color:var(--stern-soft);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2357068c' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6L9 17l-5-5'/%3E%3C/svg%3E")}
 @media (max-width:860px){.msis-page .aspects{grid-template-columns:1fr}}
-.msis-page .ph-block{padding:28px;border:1px dashed var(--stern);background:var(--stern-soft);display:grid;gap:8px}

@@ -2,9 +2,9 @@
 // Settings come from the snippet's wrapper: <div class="msis-page" data-asset-base=... data-itp-url=...>
 var MSIS_ROOT=document.querySelector('.msis-page')||document.body;
 var MSIS_ASSET_BASE=(MSIS_ROOT.getAttribute('data-asset-base')||'assets').replace(/\/$/,'');
-var MSIS_ITP_URL=MSIS_ROOT.getAttribute('data-itp-url')||'itp.html';
+var MSIS_ITP_URL=MSIS_ROOT.getAttribute('data-itp-url')||'itp/';
 /* MSIS page content. Edit these lists to update the page.
-   Empty lists (ALUMNI, STUDENTS, RECOGNITION) render as placeholders. */
+   Sections with an empty list stay hidden. */
 
 // ---------- Data (from the current MSIS page) ----------
 var ITP_URL = MSIS_ITP_URL;
@@ -48,8 +48,8 @@ var REQS = {
 };
 
 // ---------- Alumni outcomes data ----------
-// Fill these in with verified figures. Empty values render as placeholders.
 var ALUMNI = {
+  // Outcome figures: put the verified number in value. A card without one shows a dash.
   stats: [
     {value:"", label:"of graduates employed within six months"},
     {value:"", label:"median starting salary"},
@@ -57,8 +57,7 @@ var ALUMNI = {
     {value:"", label:"of alumni working in New York City"}
   ],
   spotlights: [
-    // Fields: name, year (graduation), title, company, quote, photo, linkedin. Only name is required.
-    // {name:"Full name", year:"2024", title:"Product Manager", company:"Company", quote:"One or two sentences.", photo:MSIS_ASSET_BASE+"/images/alumni/full-name.jpg", linkedin:"https://www.linkedin.com/in/username"}
+    // Fields: name (required), year, title, company, quote, photo, linkedin.
     {name:"Nishant Kumar", year:"2016", title:"Vice President, Digital Lending/Mortgages Products", company:"Morgan Stanley", photo:MSIS_ASSET_BASE+"/images/alumni/nishant-kumar.jpg", linkedin:"https://www.linkedin.com/in/nishantlinkedin/"}
   ]
 };
@@ -70,8 +69,7 @@ var trends = [
   {area:"Physical AI & robotics",items:["AI learns how the physical world works","Robots learn to work together"],rel:[["CSCI-GA.1170","Fundamental Algorithms"],["TECH-GB.3336","Data Science and AI for Business"],["COR1-GB.2314","Operations Management"]]}
 ];
 // ---------- Faculty data ----------
-// Add verified faculty here. Empty fields render as placeholders.
-// Optional photo on any entry: photo:MSIS_ASSET_BASE+"/images/faculty/first-last.jpg"
+// Fields: name, title, school, courses ([label, url] pairs), photo (optional).
 var FACULTY = [
   {name:"Prof. Jean-Claude Franchitti", photo:MSIS_ASSET_BASE+"/images/faculty/jean-claude-franchitti.jpg", title:"Associate Director of Graduate Studies for the CS Master's program in Information Systems", school:"Courant", courses:[["CSCI-GA.3812 Innovative Technology Projects", ITP_URL]]}
 ];
@@ -80,29 +78,11 @@ var FACULTY = [
 var INTERNSHIPS = ["Amazon", "Amtrak", "Apple Inc.", "Archemy", "Audible Inc.", "Beacon Platform Inc.", "BGCCCI", "BMW North America LLC (BMW NA)", "ByteDance Inc.", "Cantor Fitzgerald", "Catalyzing Innovation", "Cboe Holdings", "Center for Biomedical Imaging, NYU Department of Radiology", "Coinbase, Inc.", "Colgate-Palmolive", "Data For the Common Good", "EP YAYING", "Evidenza", "Fauna Robotics Inc.", "Floma", "Gainey McKenna & Egleston", "GEICO", "Goldman Sachs", "Google", "Gradient LLC", "HighPoint Technologies, Inc.", "Howard University College of Medicine", "Hume.ai", "Indiglobe IT Solutions Inc.", "Intapp", "Interactive Brokers Group", "International Flavors & Fragrances (IFF)", "Intuitive Surgical", "Joyson Safety Systems", "JPMorgan Chase", "Kenco Group", "Kenco Logistics Group", "KFC Corporation", "KMC, Inc.", "Knaq Inc.", "Ladder Capital Corp", "Lenovo", "LIW Ironworks", "Machrotech LLC (Cahoot)", "Mamon11", "Maplyzer LLC", "Mavenir Systems, Inc.", "Memorial Sloan Kettering Cancer Center", "Microsoft Corporation", "Midea America Corp", "Monvik Info Solutions", "Moore Capital Management", "MultiPlan", "NBCUniversal Inc.", "Nethermind", "Nova XR", "NVIDIA Corporation", "NYU Langone Health", "PayPal", "Qualcomm", "Rally Sports Venture", "Ramp", "Renesas Electronics", "Retensa, LLC", "Salesforce", "Smartsheet, Inc.", "Snowflake Inc."];
 
 // ---------- Current students directory ----------
-// Add only students who agreed to be listed. linkedin: full profile URL.
-// Fields: name (required), cohort, background, photo, linkedin.
-// photo: path to an image file, e.g. MSIS_ASSET_BASE+"/images/students/jane-doe.jpg" (square, at least 200x200 px).
-//        Leave it out to show the student's initials instead.
-// linkedin: full public profile URL starting with https://www.linkedin.com/in/
+// List only students who agreed to appear. Fields: name (required), cohort, background,
+// photo (square, at least 200x200 px; without one the card shows initials), linkedin (full profile URL).
 var STUDENTS = [
   {name:"Lalit Dev Jakher", photo:MSIS_ASSET_BASE+"/images/students/lalit-dev-jakher.jpg", background:"Previously: Product Consultant", linkedin:"https://www.linkedin.com/in/lalit-dev-jakher-95b207155/"},
-  // {name:"Jane Doe", cohort:"Fall 2026", background:"Previously: software engineer", photo:MSIS_ASSET_BASE+"/images/students/jane-doe.jpg", linkedin:"https://www.linkedin.com/in/janedoe"}
 ];
-// ---------- Recognition data ----------
-// Fill with published, linkable sources only. Empty lists render placeholders.
-var RECOGNITION = {
-  rankings: [
-    // {headline:"#N in Category", source:"Publisher, Year", url:"https://..."}
-  ],
-  moreUrl: "",
-  quotes: [
-    // {quote:"What the analyst or publication said.", name:"Analyst name", org:"Firm or publication", url:"https://..."}
-  ],
-  highlights: [
-    // {title:"Short title", text:"One sentence.", url:"https://...", image:MSIS_ASSET_BASE+"/images/recognition/short-title.jpg"}
-  ]
-};
 var careers = [
   {key:"vendors",label:"Software vendors",roles:["Product manager","Requirements analyst","Programming team leader"]},
   {key:"it",label:"IT departments",roles:["CIO","VP of IT operations","Systems architect","Internal requirements analyst","Development team leader"]},
@@ -177,71 +157,6 @@ var careers = [
 
   window.U = { $, esc, ini, isLi, uniq, val, av, pick, chips, tabs, LI };
 
-  // ---------- Side menu: one definition for every page ----------
-  // <aside id="sideMenu" data-page="msis|itp|students"> decides which group opens.
-  const side = $("sideMenu");
-  if (side) {
-    const page = side.dataset.page || "msis";
-    const M = page === "msis" ? "" : "index.html";   // MSIS page prefix
-    const I = page === "itp" ? "" : "itp.html";      // ITP page prefix
-    const D = "https://cs.nyu.edu/dynamic/masters/current-overview/";
-    const groups = [
-      ["MSIS program", [
-        ["Overview", M + "#overview"],
-        ["Why Now", M + "#why"],
-        ["Requirements", M + "#requirements"],
-        ["Courses", M + "#curriculum"],
-        ["ITP Capstone", M + "#itp", "itp", page === "itp", [
-          ["ITP course page", "itp.html", page === "itp"],
-          ["Experience", I + "#experience"],
-          ["Career pathway", I + "#career"],
-          ["Approach", I + "#approach"],
-          ["What you practice", I + "#practice"],
-          ["Course details", I + "#details"],
-          ["ITP requirements", I + "#requirements"]]]]],
-      ["People", [
-        ["Alumni", M + "#careers"],
-        ["Recognition", M + "#recognition"],
-        ["Current Students", M + "#students", "cur", page === "students", [
-          ["Student profiles", "students.html", page === "students"],
-          ["MSIS Requirements", D + "requirements-for-masters-in-information-systems/"],
-          ["Student Advisement", D + "student-advisement/"],
-          ["Registration", D + "registration-information-for-masters-students/"],
-          ["Internships", D + "ms-internships/"],
-          ["Research", D + "research-opportunities/"],
-          ["Academic Integrity Policy", D + "policy-rules/"],
-          ["Forms", D + "forms/"],
-          ["FAQ", D + "faqs-for-current-masters-students/"]]],
-        ["Faculty", M + "#faculty"],
-        ["Advisor", M + "#advisor"]]]
-    ];
-    const chev = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
-    const link = ([t, href, here]) => `<li><a href="${href}"${here === true ? ' class="active" aria-current="page"' : ""}>${esc(t)}</a></li>`;
-    // An item with a sub-list: the label goes to its section, the arrow opens the list.
-    const item = it => {
-      const [t, href, id, open, sub] = it;
-      if (!sub) return link(it);
-      return `<li class="has-sub"><div class="sub-head${open ? " open" : ""}"><a class="sub-link" href="${href}">${esc(t)}</a>` +
-        `<button class="sub-toggle" type="button" aria-expanded="${open}" aria-controls="sub-${id}" aria-label="Show ${esc(t)} links">${chev}</button></div>` +
-        `<ul class="sub" id="sub-${id}"${open ? "" : " hidden"}>${sub.map(link).join("")}</ul></li>`;
-    };
-    side.innerHTML = groups.map(([title, items]) => `<h4>${title}</h4><ul>${items.map(item).join("")}</ul>`).join("") +
-      `<a class="side-apply" href="${M}#apply">Apply for Fall 2027</a>`;
-
-    /** Open or close a sub-list. */
-    const toggle = (btn, open) => {
-      btn.setAttribute("aria-expanded", open);
-      btn.parentNode.classList.toggle("open", open);
-      $(btn.getAttribute("aria-controls")).hidden = !open;
-    };
-    side.querySelectorAll(".sub-toggle").forEach(b => b.onclick = () => toggle(b, b.getAttribute("aria-expanded") !== "true"));
-    side.querySelectorAll(".sub-link").forEach(a => a.addEventListener("click", () => toggle(a.nextElementSibling, true)));
-  }
-
-  // ---------- Mobile menu ----------
-  const btn = $("menuBtn"), nav = $("siteNav");
-  if (btn && nav) btn.onclick = () => btn.setAttribute("aria-expanded", nav.classList.toggle("open"));
-
   // ---------- Hero: photo from data-hero, otherwise a drawn skyline ----------
   const hero = document.querySelector(".phero[data-hero]");
   if (hero && hero.dataset.hero) {
@@ -249,13 +164,11 @@ var careers = [
     img.onload = () => {
       hero.style.backgroundImage = `url('${hero.dataset.hero}')`;
       hero.classList.add("has-photo");
-      const note = hero.querySelector(".photo-note");
-      if (note) note.hidden = true;
     };
     img.src = hero.dataset.hero;
   }
 
-  /** Draw the placeholder skyline (two rows of buildings with lit windows). */
+  /** Draw the hero skyline (two rows of buildings with lit windows). */
   const sky = () => {
     const cv = $("sky");
     if (!cv) return;
@@ -295,15 +208,13 @@ var careers = [
 })();
 
 /* MSIS page: hero replay, advisor finder, course explorer, requirements,
-   tabs, alumni, students, recognition and faculty.
+   tabs, alumni, students and faculty.
    Content comes from msis-data.js; helpers (U) from site.js. */
 (() => {
   const { $, esc, av, isLi, uniq, val, pick, chips, tabs, LI } = U;
 
-  /** Repeat a placeholder card n times. */
-  const ph = (n, html) => html.repeat(n);
-  /** Dashed "data needed" label. */
-  const todo = t => `<span class="todo">${t}</span>`;
+  /** Hide a block when it has nothing to show. */
+  const hideIf = (none, el) => { if (none) el.hidden = true; };
   /** "1 role" / "3 roles". */
   const count = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`;
   /** LinkedIn link, only for a real profile URL. */
@@ -393,8 +304,9 @@ var careers = [
   }, "ttab");
 
   // ---------- Alumni outcome figures ----------
-  $("alumniStats").innerHTML = ALUMNI.stats.map(s => `<div class="stat">${s.value ? `<b>${esc(s.value)}</b>` : '<b class="none">&mdash;</b>'}` +
-    `<span>${esc(s.label)}</span>${s.value ? "" : `<span>${todo("Data needed")}</span>`}</div>`).join("");
+  $("alumniStats").innerHTML = ALUMNI.stats.map(s => `<div class="stat">${s.value ? `<b>${esc(s.value)}</b>` : '<b class="none" aria-label="Figure not yet available">&mdash;</b>'}` +
+    `<span>${esc(s.label)}</span></div>`).join("");
+  hideIf(!ALUMNI.stats.length, $("alumniStats"));
 
   // ---------- Internship companies: search, A–Z filter, first 18 then all ----------
   const comps = [...INTERNSHIPS].sort((a, b) => a.localeCompare(b)), co = { q: "", letter: "All", all: false }, more = $("coMore");
@@ -418,56 +330,28 @@ var careers = [
   // ---------- Current students (STUDENTS in msis-data.js) ----------
   const sf = { q: "", cohort: "All" };
   const showStudents = () => {
-    if (!STUDENTS.length) {
-      $("stuGrid").innerHTML = ph(6, `<div class="stu ph"><div class="av">?</div><div><b>Student name</b><small>Cohort</small><span class="li">${LI}LinkedIn profile</span></div></div>`);
-      return;
-    }
     const list = STUDENTS.filter(s => (sf.cohort === "All" || s.cohort === sf.cohort) && s.name.toLowerCase().includes(sf.q));
     $("stuGrid").innerHTML = list.length ? list.map(s => `<div class="stu">${av(s.photo, s.name)}<div><b>${esc(s.name)}</b>` +
       `<small>${esc([s.cohort, s.background].filter(Boolean).join(" · "))}</small>${liLink(s.linkedin)}</div></div>`).join("") : empty("No students match your search.");
   };
-  if (STUDENTS.length) {
-    $("stuNote").hidden = true;
-    chips($("stuCohorts"), ["All", ...uniq(STUDENTS.map(s => s.cohort))], c => { sf.cohort = c; showStudents(); });
-  } else $("stuCohorts").hidden = true;
+  const cohorts = uniq(STUDENTS.map(s => s.cohort));
+  if (cohorts.length > 1) chips($("stuCohorts"), ["All", ...cohorts], c => { sf.cohort = c; showStudents(); });
+  else $("stuCohorts").hidden = true;
   $("stuSearch").oninput = e => { sf.q = val(e.target); showStudents(); };
   showStudents();
+  hideIf(!STUDENTS.length, $("stuBlock"));
 
   // ---------- Alumni spotlights ----------
-  $("spots").innerHTML = ALUMNI.spotlights.length
-    ? ALUMNI.spotlights.map(a => {
-        const role = [a.title, a.company].filter(Boolean).join(", ");
-        const year = a.year ? `, <span style="white-space:nowrap">MSIS &rsquo;${esc(String(a.year).slice(-2))}</span>` : "";
-        return `<div class="spot"><div class="who">${av(a.photo, a.name)}<div><b>${esc(a.name)}${year}</b>${role ? `<span>${esc(role)}</span>` : ""}` +
-          `${liLink(a.linkedin)}</div></div>${a.quote ? `<p>&ldquo;${esc(a.quote)}&rdquo;</p>` : ""}</div>`;
-      }).join("")
-    : ph(3, `<div class="spot ph"><div class="who"><div class="av">?</div><div><b>Alumni name, MSIS &rsquo;YY</b><span>Job title, Company</span></div></div><p>A short quote about how the MSIS shaped their career.</p><span>${todo("Story needed")}</span></div>`);
-
-  // ---------- Recognition: highlight tiles, analyst quotes, rankings ----------
-  const R = RECOGNITION;
-  if (R.rankings.length || R.quotes.length || R.highlights.length) $("recNote").hidden = true;
-  const tiles = R.highlights.length ? R.highlights : [
-    { title: "Ranking highlight", text: "A headline ranking or award for the program.", ph: 1 },
-    { title: "Diverse community", text: "A story about MSIS students and their backgrounds.", ph: 1 },
-    { title: "Leader in innovation", text: "A Courant or Stern research or industry highlight.", ph: 1 }];
-  $("hlTiles").innerHTML = tiles.slice(0, 3).map(h => {
-    const tag = h.url ? "a" : "div", art = h.image ? ` style="background-image:url('${esc(h.image)}')"` : "";
-    return `<${tag} class="hl"${h.url ? ` href="${esc(h.url)}"` : ""}><div class="art"${art}></div><div class="cap"><h3>${esc(h.title)}</h3>` +
-      `<p>${esc(h.text)}</p>${h.ph ? todo("Story needed") : ""}</div></${tag}>`;
+  $("spots").innerHTML = ALUMNI.spotlights.map(a => {
+    const role = [a.title, a.company].filter(Boolean).join(", ");
+    const year = a.year ? `, <span style="white-space:nowrap">MSIS &rsquo;${esc(String(a.year).slice(-2))}</span>` : "";
+    return `<div class="spot"><div class="who">${av(a.photo, a.name)}<div><b>${esc(a.name)}${year}</b>${role ? `<span>${esc(role)}</span>` : ""}` +
+      `${liLink(a.linkedin)}</div></div>${a.quote ? `<p>&ldquo;${esc(a.quote)}&rdquo;</p>` : ""}</div>`;
   }).join("");
-  const quotes = R.quotes.length ? R.quotes : Array(3).fill({ quote: "A short quote from an industry analyst or publication about the program.", name: "Analyst name", org: "Firm or publication", ph: 1 });
-  $("quotes").innerHTML = quotes.map(q => `<figure class="qcard${q.ph ? " ph" : ""}"><blockquote>${esc(q.quote)}</blockquote><figcaption><b>${esc(q.name)}</b>${esc(q.org)}` +
-    `${q.url ? ` &middot; <a href="${esc(q.url)}">Read</a>` : ""}${q.ph ? `<br><span class="todo" style="margin-top:8px">Quote needed</span>` : ""}</figcaption></figure>`).join("");
-  const ranks = R.rankings.length ? R.rankings : Array(2).fill({ headline: "#N in Category", source: "Ranking publisher", ph: 1 });
-  $("ranks").innerHTML = ranks.map(r => `<div class="rank"><h3>${esc(r.headline)}</h3><p>${r.url ? `<a href="${esc(r.url)}">${esc(r.source)}</a>` : esc(r.source)}</p>` +
-    `${r.ph ? todo("Ranking needed") : ""}</div>`).join("");
-  const rankMore = $("ranksMore");
-  if (R.moreUrl) rankMore.href = R.moreUrl; else rankMore.hidden = true;
+  hideIf(!ALUMNI.spotlights.length, $("spotBlock"));
 
-  // ---------- Faculty (FACULTY in msis-data.js), padded to 4 with placeholders ----------
+  // ---------- Faculty (FACULTY in msis-data.js) ----------
   const people = FACULTY.map(f => `<div class="person">${av(f.photo, f.name)}<div><h3>${esc(f.name).replace(/-/g, "‑")}</h3><p>${esc(f.title)}</p>` +
     `<div class="tags"><span>${esc(f.school)}</span>${(f.courses || []).map(([t, url]) => `<a href="${url}">${esc(t)}</a>`).join("")}</div></div></div>`);
-  ["Courant", "Stern", "Courant"].slice(0, Math.max(0, 4 - FACULTY.length)).forEach(s => people.push(
-    `<div class="person ph"><div class="av">?</div><div><h3>Faculty name</h3><p>Title</p><div class="tags"><span>${s}</span>${todo("Profile needed")}</div></div></div>`));
   $("facultyList").innerHTML = people.join("");
 })();

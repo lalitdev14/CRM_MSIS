@@ -25,15 +25,14 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
 <div class="cms-body">
 <aside class="cms-side"><strong>MSIS (soft root menu)</strong><ul><li><a href="msis.html">MSIS</a></li><li><a href="itp.html">ITP Capstone</a></li></ul></aside>
 <div>
-<!-- ITP course page: paste into a Django CMS Snippet plugin.
-     Replace ../assets, msis.html, itp.html and # first (see README.md). -->
+<!-- ITP course page for a Django CMS Snippet. Set ../assets to the URL of the uploaded assets folder. -->
 <link rel="stylesheet" href="https://courant.nyu.edu/static/cims/ui/css/fonts.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/msis-cms.css">
 <link rel="stylesheet" href="../assets/itp-cms.css">
-<div class="msis-page" data-asset-base="../assets" data-itp-url="itp.html">
+<div class="msis-page" data-asset-base="../assets" data-itp-url="./">
 <div class="banner" role="note">
-  <div class="wrap">Required capstone of the MSIS program. <a class="back" href="msis.html">&larr; Back to MSIS</a></div>
+  <div class="wrap">Required capstone of the MSIS program. <a class="back" href="../">&larr; Back to MSIS</a></div>
 </div>
 
 <nav class="ptabs" aria-label="ITP sections">
@@ -44,18 +43,15 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
       <li><a href="#career">Career Pathway</a></li>
       <li><a href="#approach">Approach</a></li>
       <li><a href="#practice">What You Practice</a></li>
-      <li><a href="#details">Details</a></li>
-      <li><a href="#requirements">Requirements</a></li>
     </ul>
   </div>
 </nav>
 
 <section data-hero="" class="phero itp-hero" aria-label="Course introduction">
   <canvas id="sky" aria-hidden="true"></canvas>
-  <span class="photo-note">Placeholder art: replace with an ITP team photo</span>
   <div class="wrap">
     <div class="pbox">
-      <div class="crumbs"><a href="msis.html">MSIS</a> / ITP Capstone</div>
+      <div class="crumbs"><a href="../">MSIS</a> / ITP Capstone</div>
       <p class="code-eyebrow">CSCI-GA.3812 &middot; Graduate capstone course</p>
       <h1 class="itp-title">Innovative Technology Projects</h1>
       <ul class="reals play" id="reals">
@@ -66,7 +62,7 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
       <p>Students in the Innovative Technology Projects course work in small teams through an entire semester to solve practical business problems for companies, public-sector organizations and nonprofits.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="#experience">Explore the experience</a>
-        <a class="btn btn-outline" href="#requirements">Check prerequisites</a>
+        <a class="btn btn-outline" href="https://cs.nyu.edu/~jcf/classes/CSCI-GA.3812-001/nyu-fall2026-itp-course#requirements">Check prerequisites</a>
       </div>
       <div class="dots"><span>Client-defined problems</span><span>Full project lifecycle</span><span>Faculty + project sponsor guidance</span></div>
     </div>
@@ -152,27 +148,13 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
   </div>
 </section>
 
-<section class="section tint" id="details">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Course details</p><h2>Course <em>details</em></h2></div>
-    <div class="ph-block"><span class="todo" style="justify-self:start">Content needed</span><p>Send a screenshot or the text of the Course Details section of the current ITP page and it will go here.</p></div>
-  </div>
-</section>
-
-<section class="section" id="requirements">
-  <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Requirements</p><h2>Prerequisites <em>and requirements</em></h2></div>
-    <div class="ph-block"><span class="todo" style="justify-self:start">Content needed</span><p>Send a screenshot or the text of the Requirements section of the current ITP page and it will go here.</p></div>
-  </div>
-</section>
-
 <section class="apply" id="msis">
   <div class="wrap">
     <div>
       <h2>The capstone of the MSIS program</h2>
       <p>ITP is required for the Master of Science in Information Systems.</p>
     </div>
-    <div class="cta-row" style="margin-top:0"><a class="btn btn-light" href="msis.html">Explore the MSIS program</a></div>
+    <div class="cta-row" style="margin-top:0"><a class="btn btn-light" href="../">Explore the MSIS program</a></div>
   </div>
 </section>
 

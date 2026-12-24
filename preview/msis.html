@@ -25,12 +25,11 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
 <div class="cms-body">
 <aside class="cms-side"><strong>MSIS (soft root menu)</strong><ul><li><a href="msis.html">MSIS</a></li><li><a href="itp.html">ITP Capstone</a></li></ul></aside>
 <div>
-<!-- MSIS landing page: paste into a Django CMS Snippet plugin.
-     Replace ../assets, msis.html, itp.html and # first (see README.md). -->
+<!-- MSIS landing page for a Django CMS Snippet. Set ../assets to the URL of the uploaded assets folder. -->
 <link rel="stylesheet" href="https://courant.nyu.edu/static/cims/ui/css/fonts.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">
 <link rel="stylesheet" href="../assets/msis-cms.css">
-<div class="msis-page" data-asset-base="../assets" data-itp-url="itp.html">
+<div class="msis-page" data-asset-base="../assets" data-itp-url="itp/">
 <div class="banner" role="note">
   <div class="wrap">Applications for the Fall 2027 semester are still open. <a href="#apply">Apply now &rarr;</a></div>
 </div>
@@ -44,7 +43,6 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
       <li><a href="#curriculum">Courses</a></li>
       <li><a href="#itp">ITP Capstone</a></li>
       <li><a href="#careers">Alumni</a></li>
-      <li><a href="#recognition">Recognition</a></li>
       <li><a href="#students">Current Students</a></li>
       <li><a href="#faculty">Faculty</a></li>
       <li><a href="#advisor">Advisor</a></li>
@@ -55,7 +53,6 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
 
 <section data-hero="" class="phero" aria-label="Program introduction">
   <canvas id="sky" aria-hidden="true"></canvas>
-  <span class="photo-note">Placeholder art: replace with an MSIS student photo</span>
   <div class="wrap">
     <div class="pbox">
       <div class="crumbs"><a href="https://cs.nyu.edu/dynamic/masters/prospective-overview/">Masters</a> / Prospective students</div>
@@ -180,7 +177,7 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
           <dt>Courses</dt>
           <dd><strong>13 courses (39 credits):</strong> 5 Stern, 5 Computer Science, the ITP course and 2 electives from CS or Stern. At most 21 credits can be taken at Stern.</dd>
           <dt>Capstone</dt>
-          <dd><strong>Innovative Technology Projects (CSCI-GA.3812)</strong> is required. Teams solve IT problems for companies, nonprofits and public-sector organizations. <a href="itp.html">Course page</a></dd>
+          <dd><strong>Innovative Technology Projects (CSCI-GA.3812)</strong> is required. Teams solve IT problems for companies, nonprofits and public-sector organizations. <a href="itp/">Course page</a></dd>
           <dt>Standing</dt>
           <dd><strong>GPA of 3.0 (B) or higher</strong> every semester, at least two-thirds of attempted courses completed, and the degree finished within five years.</dd>
           <dt>Funding</dt>
@@ -230,8 +227,8 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
           <span>Corporations</span><span>Non-profits</span><span>Government agencies</span>
         </div>
         <div class="cta-row" style="margin-top:8px">
-          <a class="btn btn-primary" href="itp.html">Explore the ITP course</a>
-          <a class="btn" style="border-color:var(--line);color:var(--fg)" href="itp.html#requirements">ITP requirements</a>
+          <a class="btn btn-primary" href="itp/">Explore the ITP course</a>
+          <a class="btn" style="border-color:var(--line);color:var(--fg)" href="https://cs.nyu.edu/~jcf/classes/CSCI-GA.3812-001/nyu-fall2026-itp-course#requirements">ITP requirements</a>
         </div>
       </div>
       <div class="right">
@@ -270,10 +267,11 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
     <div class="letters" id="coLetters" role="group" aria-label="Filter by first letter"></div>
     <ul class="co-grid" id="coGrid"></ul>
     <button class="btn btn-outline co-more" type="button" id="coMore"></button>
-    <div class="ph-note" id="wallNote">Draft: outcome figures and alumni stories still need real data in the <code>ALUMNI</code> section of the page script.</div>
 
-    <div class="wall-bar"><h3>Alumni spotlights</h3></div>
-    <div class="spots" id="spots"></div>
+    <div id="spotBlock">
+      <div class="wall-bar"><h3>Alumni spotlights</h3></div>
+      <div class="spots" id="spots"></div>
+    </div>
 
     <div class="roles-block">
       <div class="wall-bar" style="margin-top:0"><h3>Typical roles</h3></div>
@@ -281,27 +279,6 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
         <div class="tabs" role="tablist" aria-label="Employer type" id="careerTabs"></div>
         <div class="panel" role="tabpanel" id="careerPanel" aria-live="polite"></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- RECOGNITION -->
-<section class="section" id="recognition" style="padding-bottom:0">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Recognition</p>
-      <h2>What analysts say <em>about the program</em></h2>
-      <p class="lede">Rankings, analyst coverage and press about the MSIS program and NYU.</p>
-    </div>
-    <div class="hl-tiles" id="hlTiles"></div>
-    <div class="wall-bar"><h3>Analyst &amp; press perspectives</h3></div>
-    <div class="quotes" id="quotes"></div>
-    <div class="ph-note" id="recNote">Draft: add rankings, analyst quotes and highlight stories to the <code>RECOGNITION</code> data in the page script. Placeholders show until then. Use only published sources you can link to.</div>
-  </div>
-  <div class="ranks" id="ranksBand">
-    <div class="wrap ranks-inner">
-      <div class="ranks-list" id="ranks"></div>
-      <a class="btn ranks-btn" id="ranksMore" href="#recognition">More rankings</a>
     </div>
   </div>
 </section>
@@ -331,16 +308,17 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
       <h2>Resources for <em>MSIS students</em></h2>
       <p class="lede">Everything you need once you are in the program, from degree rules to registration.</p>
     </div>
-    <div class="wall-bar" style="margin-top:0">
-      <h3>Meet current MSIS students <a href="#" style="font:600 .9rem var(--body);text-transform:none;letter-spacing:0;color:var(--accent);margin-left:8px">View all profiles &rarr;</a></h3>
-      <label class="search" for="stuSearch">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-        <input id="stuSearch" type="search" placeholder="Search by name" aria-label="Search current students">
-      </label>
+    <div id="stuBlock">
+      <div class="wall-bar" style="margin-top:0">
+        <h3>Meet current MSIS students</h3>
+        <label class="search" for="stuSearch">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+          <input id="stuSearch" type="search" placeholder="Search by name" aria-label="Search current students">
+        </label>
+      </div>
+      <div class="chips" id="stuCohorts" role="group" aria-label="Cohort"></div>
+      <div class="stu-grid" id="stuGrid"></div>
     </div>
-    <div class="chips" id="stuCohorts" role="group" aria-label="Cohort"></div>
-    <div class="stu-grid" id="stuGrid"></div>
-    <div class="ph-note" id="stuNote">Draft: add enrolled students to the <code>STUDENTS</code> list in the page script (name, cohort, LinkedIn URL). List only students who have agreed to appear on the page.</div>
 
     <p class="group-label" style="margin-top:48px">Incoming students</p>
     <div class="links-grid">
@@ -370,7 +348,6 @@ footer.cms{background:#333;color:#ccc;padding:24px;font:14px Arial,sans-serif}
       <p class="lede">MSIS students learn from Courant computer science faculty and NYU Stern business faculty.</p>
     </div>
     <div class="people" id="facultyList"></div>
-    <div class="ph-note" id="facultyNote">Draft: add faculty names, titles and courses to the <code>FACULTY</code> data in the page script.</div>
   </div>
 </section>
 

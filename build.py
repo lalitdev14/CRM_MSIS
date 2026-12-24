@@ -17,7 +17,6 @@ the CMS site provides) and use placeholder tokens for URLs:
   __ITP_URL__      the CMS page URL of the ITP page, e.g. /msis/itp/
   __STUDENTS_URL__ the CMS page URL of the student profiles page
 """
-import base64
 import os
 import re
 import shutil
@@ -134,11 +133,18 @@ def content_of(page):
     return banner + "\n" + body
 
 
-def tokenize_links(html):
+# Page addresses relative to each other: the ITP page is a child page of the MSIS page,
+# with the slug "itp" (Django CMS page URLs end in "/").
+LINKS = {"msis": {"index.html": "./", "itp.html": "itp/"},
+         "itp": {"index.html": "../", "itp.html": "./"}}
+
+
+def tokenize_links(html, page):
     html = html.replace('src="assets/', 'src="__ASSET_BASE__/')
-    html = re.sub(r'href="index\.html(#[^"]*)?"', lambda m: 'href="__MSIS_URL__' + (m.group(1) or "") + '"', html)
-    html = re.sub(r'href="itp\.html(#[^"]*)?"', lambda m: 'href="__ITP_URL__' + (m.group(1) or "") + '"', html)
-    html = re.sub(r'href="students\.html(#[^"]*)?"', lambda m: 'href="__STUDENTS_URL__' + (m.group(1) or "") + '"', html)
+    for file, url in LINKS[page].items():
+        html = re.sub(r'href="%s(#[^"]*)?"' % re.escape(file), lambda m: 'href="' + url + (m.group(1) or "") + '"', html)
+    # The student profiles page has no CMS version: drop links to it.
+    html = re.sub(r' *<a href="students\.html[^"]*"[^>]*>.*?</a>', "", html)
     return html
 
 
@@ -146,31 +152,30 @@ FONT = ('<link rel="stylesheet" href="https://courant.nyu.edu/static/cims/ui/css
         '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Inter:wght@400;500;600;700&display=swap">')
 
 
-def snippet(page, css_files, js_files, label):
+def snippet(page, css_files, js_files, label, kind):
     links = "\n".join('<link rel="stylesheet" href="__ASSET_BASE__/%s">' % c for c in css_files)
     scripts = "\n".join('<script src="__ASSET_BASE__/%s"></script>' % j for j in js_files)
     return (
-        "<!-- %s: paste into a Django CMS Snippet plugin.\n"
-        "     Replace __ASSET_BASE__, __MSIS_URL__, __ITP_URL__ and __STUDENTS_URL__ first (see README.md). -->\n"
-        "%s\n%s\n<div class=\"msis-page\" data-asset-base=\"__ASSET_BASE__\" data-itp-url=\"__ITP_URL__\">\n%s\n</div>\n%s\n" % (label, FONT, links, tokenize_links(content_of(page)), scripts)
+        "<!-- %s for a Django CMS Snippet. Set __ASSET_BASE__ to the URL of the uploaded assets folder. -->\n"
+        "%s\n%s\n<div class=\"msis-page\" data-asset-base=\"__ASSET_BASE__\" data-itp-url=\"%s\">\n%s\n</div>\n%s\n"
+        % (label, FONT, links, LINKS[kind]["itp.html"], tokenize_links(content_of(page), kind), scripts)
     )
 
 
 # ---------------------------------------------------------------- JS
 def site_js_for_cms():
+    """site.js without the side and mobile menus: a CMS page uses the site's own navigation."""
     js = read("assets/site.js")
-    js = js.replace(
-        'menuBtn.addEventListener("click"',
-        'if(menuBtn&&siteNav)menuBtn.addEventListener("click"',
-    )
-    return js
+    start = js.index("  // ---------- Side menu")
+    end = js.index("  // ---------- Hero:")
+    return js[:start] + js[end:]
 
 
 JS_SETTINGS = (
     "// Settings come from the snippet's wrapper: <div class=\"msis-page\" data-asset-base=... data-itp-url=...>\n"
     "var MSIS_ROOT=document.querySelector('.msis-page')||document.body;\n"
     "var MSIS_ASSET_BASE=(MSIS_ROOT.getAttribute('data-asset-base')||'assets').replace(/\\/$/,'');\n"
-    "var MSIS_ITP_URL=MSIS_ROOT.getAttribute('data-itp-url')||'itp.html';\n"
+    "var MSIS_ITP_URL=MSIS_ROOT.getAttribute('data-itp-url')||'itp/';\n"
 )
 
 
@@ -180,30 +185,53 @@ def tokenize_js(js):
     return js
 
 
-def data_uri(rel):
-    """Image file as a data: URI, so a snippet needs no uploaded files."""
-    path = os.path.join(SRC, rel)
-    mime = "image/png" if rel.endswith(".png") else "image/jpeg"
-    with open(path, "rb") as f:
-        return "data:%s;base64,%s" % (mime, base64.b64encode(f.read()).decode())
+PASTE = "PASTE-IMAGE-URL-HERE"
+PHOTO_NOTE = "PHOTO: upload the image in the CMS, then paste its URL"
 
 
-def embed_images(text):
-    """Replace every assets/images/... path with the image itself."""
-    return re.sub(r'(?:__ASSET_BASE__/|MSIS_ASSET_BASE\+"/|assets/)(images/[\w./-]+\.(?:jpg|jpeg|png))',
-                  lambda m: ('"' if m.group(0).startswith("MSIS") else "") + data_uri("assets/" + m.group(1))
-                  if os.path.exists(os.path.join(SRC, "assets", m.group(1))) else m.group(0), text)
+def initials(name):
+    """'Professor Jean-Claude Franchitti' -> 'JF' (title words skipped)."""
+    words = [w for w in name.split() if w.rstrip(".") not in ("Prof", "Professor", "Dr")]
+    return (words[0][0] + words[-1][0]).upper() if words else "?"
+
+
+def no_photos(text):
+    """Swap every photo for initials, with a comment above saying where its URL goes."""
+    # HTML cards: <img class="contact-photo" ...> becomes an initials box.
+    note = ('%s<!-- ' + PHOTO_NOTE + ' into src, and use this line instead of the initials box below it:\n'
+            '%s     <img class="contact-photo" src="' + PASTE + '" alt="%s"> -->\n')
+
+    def card(m):
+        pad, alt = m.group(1), m.group(2)
+        return (note % (pad, pad, alt) + '%s<div class="contact-photo ini" aria-hidden="true">%s</div>'
+                % (pad, initials(alt.replace("Photo of ", ""))))
+
+    def old(m):   # earlier "add assets/images/..." notes on cards without a photo
+        return note % (m.group(1), m.group(1), m.group(2))
+    text = re.sub(r'( *)<!-- Photo: add assets/images/.*? alt="([^"]+)"> -->\n', old, text)
+    text = re.sub(r'( *)<img class="contact-photo" src="[^"]*images/[^"]+" alt="([^"]+)">', card, text)
+    # JS lists: photo:MSIS_ASSET_BASE+"/images/..." becomes photo:"" (shows initials).
+    out = []
+    for line in text.split("\n"):
+        if line.lstrip().startswith("//"):
+            line = re.sub(r'MSIS_ASSET_BASE\+"/images/[\w./-]+"', '"%s"' % PASTE, line)
+        elif 'MSIS_ASSET_BASE+"/images/' in line:
+            pad = line[:len(line) - len(line.lstrip())]
+            who = re.search(r'name:"([^"]+)"', line)
+            out.append('%s// %s between the quotes of photo:"" for %s' % (pad, PHOTO_NOTE, who.group(1) if who else "this entry"))
+            line = re.sub(r'MSIS_ASSET_BASE\+"/images/[\w./-]+"', '""', line)
+        out.append(line)
+    return "\n".join(out)
 
 
 def standalone(snip, css, js):
-    """All-in-one snippet: styles, scripts and photos inside the HTML (no uploads)."""
+    """All-in-one snippet: styles and scripts inside the HTML; photos left as URL placeholders."""
     snip = re.sub(r'<link rel="stylesheet" href="__ASSET_BASE__/[^"]+">\n', "", snip)
     snip = re.sub(r'<script src="__ASSET_BASE__/[^"]+"></script>\n', "", snip)
     snip = snip.replace(' data-asset-base="__ASSET_BASE__"', "")
-    snip = re.sub(r"<!-- Photo:.*?-->\n?", "", snip)   # editor notes about photos not yet added
-    snip = snip.replace("Replace __ASSET_BASE__, __MSIS_URL__", "Self-contained: no files to upload. Replace __MSIS_URL__")
+    snip = snip.replace(" Set __ASSET_BASE__ to the URL of the uploaded assets folder.", " Styles and scripts are built in.")
     snip = snip.replace('<div class="msis-page"', "<style>\n" + css + "\n</style>\n<div class=\"msis-page\"", 1)
-    out = embed_images(snip.rstrip("\n")) + "\n<script>\n" + embed_images(js) + "\n</script>\n"
+    out = no_photos(snip.rstrip("\n")) + "\n<script>\n" + no_photos(js) + "\n</script>\n"
     # djangocms-snippet renders the HTML as a Django template: make sure nothing looks like a tag.
     assert "{{" not in out and "{%" not in out, "template syntax found"
     return out
@@ -226,7 +254,9 @@ def main():
         "@media (min-width:1024px){" + SCOPE + " .ptabs{display:block}}\n"
         + SCOPE + " .ptabs{top:0}\n"
     )
-    write("assets/msis-cms.css", "/* MSIS page styles for Django CMS: every rule is scoped to .msis-page. Generated by build.py. */\n" + base + scope_css(read("assets/site.css")) + extra)
+    # .concept is the "design concept" bar used only in demo previews.
+    site_css = re.sub(r"\n[^\n]*\.concept\b[^\n]*", "", scope_css(read("assets/site.css")))
+    write("assets/msis-cms.css", "/* MSIS page styles for Django CMS: every rule is scoped to .msis-page. Generated by build.py. */\n" + base + site_css + extra)
     write("assets/itp-cms.css", "/* ITP page styles for Django CMS (load after msis-cms.css). Generated by build.py. */\n" + scope_css(read("assets/itp.css")))
 
     site = site_js_for_cms()
@@ -237,8 +267,8 @@ def main():
     shutil.copytree(os.path.join(SRC, "assets", "images"), os.path.join(OUT_ASSETS, "images"),
                     ignore=shutil.ignore_patterns(".gitkeep", "README.md"))
 
-    msis = snippet(read("index.html"), ["msis-cms.css"], ["msis-cms.js"], "MSIS landing page")
-    itp = snippet(read("itp.html"), ["msis-cms.css", "itp-cms.css"], ["itp-cms.js"], "ITP course page")
+    msis = snippet(read("index.html"), ["msis-cms.css"], ["msis-cms.js"], "MSIS landing page", "msis")
+    itp = snippet(read("itp.html"), ["msis-cms.css", "itp-cms.css"], ["itp-cms.js"], "ITP course page", "itp")
     write("msis-snippet.html", msis)
     write("itp-snippet.html", itp)
 
