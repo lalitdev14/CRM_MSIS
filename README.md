@@ -7,6 +7,11 @@ Two pages for Django CMS, each pasted into a **Snippet** plugin:
 | MSIS landing page | `standalone/msis-snippet.html` | `msis-snippet.html` with `assets/msis-cms.css`, `assets/msis-cms.js`, `assets/images/` |
 | ITP course page   | `standalone/itp-snippet.html`  | `itp-snippet.html` with `assets/msis-cms.css`, `assets/itp-cms.css`, `assets/itp-cms.js` |
 
+**Full-page versions** (`standalone/msis-fullpage-snippet.html`, `standalone/itp-fullpage-snippet.html`):
+the whole redesign with its own header, side menu and footer. They hide everything the site
+template draws around the snippet (header, menus, sidebar, footer) and keep the Django CMS toolbar.
+Add them the same way. Use either the full-page or the in-column version on a page, not both.
+
 The snippets hold **page content only**. The CMS template supplies the department header,
 side menu and footer. Every CSS rule is scoped to `.msis-page`, so the snippets cannot
 change the rest of the site.
